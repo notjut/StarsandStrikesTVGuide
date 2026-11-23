@@ -2,10 +2,10 @@ import json, base64, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 WEEK = {
-    "label": "Week of Nov 16–23, 2026",
-    "sub": "NFL Week 11 · College Football Nov 21 · NBA Cup · NHL · College Basketball Feast Week tip-off",
-    "updated": "Mon Nov 16, 2026",
-    "start": "2026-11-16", "end": "2026-11-23",
+    "label": "Week of Nov 23–30, 2026",
+    "sub": "Thanksgiving Week · NFL Week 12 (3 games Thursday + Black Friday) · College Football Rivalry Week Nov 28 · NBA Cup · NHL · Feast Week hoops",
+    "updated": "Mon Nov 23, 2026",
+    "start": "2026-11-23", "end": "2026-11-30",
 }
 
 # ---------------- Teams: abbr, primary, secondary (text color auto) ----------------
@@ -320,15 +320,33 @@ t("WCU","Western Carolina Catamounts","WCU","#592C88","#C5A900","CFB")
 t("URI","Rhode Island Rams","URI","#75B2DD","#002147","CFB")
 t("NKU","Northern Kentucky Norse","NKU","#000000","#FFC72C","CFB")
 t("VILL","Villanova Wildcats","VILL","#003366","#FFFFFF","CFB")
-# AP Top 25 football — poll released Sun Nov 8, 2026 (this week's poll was delayed to Mon Nov 16, 2 PM ET by the FAA ground stop that pushed Ole Miss–Oklahoma to Sunday)
-AP = {"UGA":1,"UTAH":2,"ND":3,"UCLA":4,"MIAMI":5,"IU":6,"ALA":7,"TEX":8,"TENN":9,"TTU":10,"WAKE":11,"BYU":12,"UK":13,"HOUC":14,"USC":15,"IOWA":16,"BSU":17,"ORE":18,"MISS":19,"SCAR":20,"OSU":21,"ARIZ":22,"UNM":23,"LSU":24,"SMU":25}
+# College basketball opponents (added Nov 23, 2026 — Feast Week)
+t("UNI","Northern Iowa Panthers","UNI","#4B116F","#FFCC00","CFB")
+t("SBU","St. Bonaventure Bonnies","SBU","#70261D","#FFFFFF","CFB")
+t("PROV","Providence Friars","PROV","#000000","#C0C0C0","CFB")
+t("CREI","Creighton Bluejays","CREI","#005CA9","#FFFFFF","CFB")
+t("CAMP","Campbell Fighting Camels","CAMP","#F58025","#000000","CFB")
+t("BELL","Bellarmine Knights","BELL","#8A1538","#A2AAAD","CFB")
+t("LIP","Lipscomb Bisons","LIP","#331E54","#F5B820","CFB")
+t("XAV","Xavier Musketeers","XAV","#0C2340","#9EA2A2","CFB")
+t("SMC","Saint Mary's Gaels","SMC","#06315B","#D80024","CFB")
+t("SOU","Southern Jaguars","SOU","#4A90C9","#FDB927","CFB")
+t("AUM","Auburn Montgomery Warhawks","AUM","#F26522","#0A2240","CFB")
+t("WICH","Wichita State Shockers","WSU","#FFC217","#000000","CFB")
+t("ALCN","Alcorn State Braves","ALCN","#46166B","#FFB81C","CFB")
+t("WIU","Western Illinois Leathernecks","WIU","#663399","#FFD200","CFB")
+t("TFC","Toccoa Falls Screaming Eagles","TFC","#0A2240","#F2A900","CFB")
+t("DAY","Dayton Flyers","DAY","#CE1141","#004B8D","CFB")
+t("SLU","Saint Louis Billikens","SLU","#003DA5","#FFFFFF","CFB")
+# AP Top 25 football — poll released Sun Nov 22, 2026 (Rivalry Week)
+AP = {"UGA":1,"UTAH":2,"ND":3,"MIAMI":4,"TEX":5,"ALA":6,"TENN":7,"WAKE":8,"TTU":9,"UCLA":10,"BYU":11,"IU":12,"IOWA":13,"ORE":14,"USC":15,"ARIZ":16,"HOUC":17,"LOU":18,"OU":19,"FLA":20,"LIB":21,"BSU":22,"MISS":23,"MIZ":24,"OSU":25}
 
 # ---- short display names (team name without the mascot) for "Local:" chips and off-week notes
 _MULTI = ["Crimson Tide","Blue Devils","Yellow Jackets","Fighting Irish","Demon Deacons","Wolf Pack","Red Raiders","Fighting Illini",
  "Golden Eagles","Golden Grizzlies","Golden Flashes","Golden Bears","Golden Gophers","Golden Hurricane","Golden Knights","Blue Raiders",
  "Red Wolves","Ragin' Cajuns","Sun Devils","Nittany Lions","Rainbow Warriors","Tar Heels","Mean Green","Scarlet Knights","Horned Frogs",
  "Blue Hens","Blue Hose","Fighting Hawks","Thundering Herd","Black Knights","Green Wave","White Sox","Blue Jays","Red Sox","Maple Leafs",
- "Red Wings","Blue Jackets","Trail Blazers","Purple Aces","Red Storm","Runnin' Bulldogs"]
+ "Red Wings","Blue Jackets","Trail Blazers","Purple Aces","Red Storm","Runnin' Bulldogs","Fighting Camels","Blue Demons","Screaming Eagles"]
 for _k,_t in T.items():
     if _t.get("short"): continue
     n=_t["name"]
@@ -339,8 +357,8 @@ for _k,_t in T.items():
     else:
         _t["short"] = base                                # college: school ("Alabama", "Georgia Tech")
 
-# AP men's basketball poll — released Mon Nov 9, 2026 (Nov 16 poll not yet out at build time)
-APBB = {"FLA":1,"DUKE":2,"ILL":3,"CONN":4,"MSU":5,"UVA":6,"TEX":7,"HOUC":8,"UCLA":9,"LOU":10,"TENN":11,"ARIZ":12,"SJU":13,"GONZ":14,"KU":15,"TTU":16,"MIAMI":17,"ALA":18,"ARK":19,"MICH":20,"USC":21,"VAN":22,"BYU":23,"UK":24,"NEB":25}
+# AP men's basketball poll — released Mon Nov 16, 2026 (Nov 23 poll posts ~noon ET, after this build)
+APBB = {"FLA":1,"MSU":2,"CONN":3,"UVA":4,"DUKE":5,"TEX":6,"UCLA":7,"HOUC":8,"TTU":9,"ILL":10,"KU":11,"ARIZ":12,"SJU":13,"TENN":14,"VAN":15,"ALA":16,"MIAMI":17,"MICH":18,"USC":18,"ARK":20,"BYU":21,"GONZ":22,"LOU":23,"NEB":24,"LSU":25}
 
 # ---------------- Games ----------------
 # fields: date, time (ET, "H:MM AM/PM"), sport, away, home, net, tier ('champ'|'marquee'|''), note, label
@@ -349,184 +367,207 @@ def g(date, time, sport, away, home, net, tier="", note="", label="", neutral=Fa
     G.append({"date": date, "time": time, "sport": sport, "away": away, "home": home, "net": net,
               "tier": tier, "note": note, "label": label, "neutral": neutral})
 
-# ======== Monday Nov 16 ========
-g("2026-11-16","8:15 PM","NFL","LAC","BAL","ESPN","marquee","Monday Night Football · M&T Bank Stadium · NFL Week 10","MNF")
-g("2026-11-16","7:00 PM","NBA","ORL","BOS","PEACOCK","marquee","Peacock NBA Monday · TD Garden")
-g("2026-11-16","7:00 PM","NBA","MEMG","WASW","DAZN","","Capital One Arena · also ABC24 (WATN) in Memphis")
-g("2026-11-16","7:30 PM","NHL","MTL","NYR","TNT","marquee","NHL on TNT · Madison Square Garden · truTV/HBO Max simulcast")
-g("2026-11-16","7:00 PM","NCAAB","CIT","CLEM","ACCN","","Littlejohn Coliseum")
-g("2026-11-16","7:00 PM","NCAAB","JVU","UGA","SECN","","Stegeman Coliseum")
-g("2026-11-16","7:00 PM","NCAAB","GRAM","UK","SECN+","","Rupp Arena")
-
-# ======== Tuesday Nov 17 ========
-g("2026-11-17","6:00 PM","CFB","EMU","WMU","ESPN2","","MAC · MACtion")
-g("2026-11-17","7:00 PM","CFB","BALL","OHIO","CBSSN","","MAC · MACtion")
-g("2026-11-17","7:00 PM","CFB","M-OH","KENT","ESPNU","","MAC · MACtion")
-g("2026-11-17","8:00 PM","NBA","DETP","SAS","NBC","marquee","NBC Coast 2 Coast Tuesday · Peacock simulcast")
-g("2026-11-17","11:00 PM","NBA","CHA","LAL","NBC","marquee","NBC Coast 2 Coast Tuesday · Hornets at Lakers · Peacock simulcast · moved to 11:00 ET for national TV")
-g("2026-11-17","7:30 PM","NHL","WSH","TBL","HULU","","ESPN+/Hulu national exclusive (streaming only) · Benchmark International Arena")
-g("2026-11-17","7:30 PM","NHL","TORM","CHIH","TNT","marquee","NHL on TNT doubleheader · truTV/HBO Max simulcast")
-g("2026-11-17","8:00 PM","NHL","NSH","MINW","SPOT-NSH","","Grand Casino Arena, St. Paul")
-g("2026-11-17","10:00 PM","NHL","DALS","VGK","TNT","marquee","NHL on TNT doubleheader · truTV/HBO Max simulcast")
-g("2026-11-17","2:00 PM","NCAAB","HOUC","RUT","ESPN","","Players Era 8 · Las Vegas · #8 Houston", neutral=True)
-g("2026-11-17","4:30 PM","NCAAB","FLA","ND","ESPN","","Players Era 8 · Las Vegas · #1 Florida", neutral=True)
-g("2026-11-17","7:00 PM","NCAAB","ILL","DUKE","ESPN","marquee","#3 Illinois at #2 Duke · Cameron Indoor Stadium")
-g("2026-11-17","7:00 PM","NCAAB","NORF","GT","ACCNX","","McCamish Pavilion")
-g("2026-11-17","7:00 PM","NCAAB","MONM","WAKE","ACCNX","","LJVM Coliseum")
-g("2026-11-17","7:00 PM","NCAAB","CLT","DAV","ESPN+","","Belk Arena, Davidson")
-g("2026-11-17","7:30 PM","NCAAB","KENN","ALA","SECN+","","Coleman Coliseum · #18 Alabama")
-g("2026-11-17","7:30 PM","NCAAB","FIU","UAB","ESPN+","","Bartow Arena")
-g("2026-11-17","8:00 PM","NCAAB","EIU","VAN","SECN+","","Memorial Gym · #22 Vanderbilt")
-g("2026-11-17","8:00 PM","NCAAB","MTSU","GASO","ESPN+","","Hill Convocation Center, Statesboro")
-g("2026-11-17","9:00 PM","NCAAB","MSU","TENN","ESPN2","marquee","#5 Michigan State at #11 Tennessee · Food City Center")
-g("2026-11-17","9:30 PM","NCAAB","KU","UNLV","ESPN","","Players Era 8 · Las Vegas · #15 Kansas", neutral=True)
-g("2026-11-17","11:59 PM","NCAAB","WVU","AUB","ESPN","","Players Era 8 · Las Vegas · tips at midnight ET (11 PM CT)", neutral=True)
-
-# ======== Wednesday Nov 18 ========
-g("2026-11-18","7:00 PM","CFB","AKR","UMASS","CBSSN","","MAC · MACtion")
-g("2026-11-18","7:30 PM","CFB","CMU","BUFF","ESPNU","","MAC · MACtion")
-g("2026-11-18","7:00 PM","NBA","MILB","MIAH","ESPN","marquee","Kaseya Center")
-g("2026-11-18","7:00 PM","NBA","MEMG","CLEC","DAZN","","Rocket Arena")
-g("2026-11-18","8:00 PM","NBA","ATLH","OKC","HAWKS","","Paycom Center · Hawks at the defending champs")
-g("2026-11-18","9:30 PM","NBA","GSW","DALM","ESPN","marquee","American Airlines Center")
-g("2026-11-18","7:30 PM","NHL","BOSB","DETR","TNT","marquee","NHL on TNT · truTV/HBO Max simulcast")
-g("2026-11-18","7:00 PM","NCAAB","ELON","SCAR","SECN","","Colonial Life Arena")
-g("2026-11-18","9:00 PM","NCAAB","CONN","ARIZ","FS1","marquee","#4 UConn at #12 Arizona · McKale Center")
-g("2026-11-18","TBD","NCAAB","AUB","TBD","ESPN2","","Players Era 8 · Las Vegas · semifinal 7:30 PM ESPN2 if Auburn beats WVU; consolation 2:00 PM ESPN or 10:00 PM ESPN2 if not", neutral=True)
-
-# ======== Thursday Nov 19 ========
-g("2026-11-19","7:30 PM","CFB","RICE","TEM","ESPN","","American · Lincoln Financial Field")
-g("2026-11-19","8:15 PM","NFL","IND","HOU","PRIME","marquee","Thursday Night Football · Prime Video exclusive · NFL Week 11 · NRG Stadium","TNF")
-g("2026-11-19","8:00 PM","NBA","GSW","MEMG","DAZN","","FedExForum")
-g("2026-11-19","8:00 PM","NBA","NYK","MINT","NBATV","","Target Center")
-g("2026-11-19","7:00 PM","NHL","MTL","CARH","HHN","","Lenovo Center · Hurricanes Hockey Network")
-g("2026-11-19","7:30 PM","NHL","EDM","TBL","HULU","","ESPN+/Hulu national exclusive (streaming only) · McDavid in Tampa")
-g("2026-11-19","10:00 PM","NHL","DALS","VGK","HULU","","ESPN+/Hulu national exclusive (streaming only)")
-g("2026-11-19","6:00 PM","NCAAB","NCST","MURR","CBSSN","","Baha Mar Championship · Nassau · semifinal", neutral=True)
-g("2026-11-19","8:00 PM","NCAAB","GASO","HCU","ESPN+","","Houston")
-g("2026-11-19","TBD","NCAAB","AUB","TBD","ESPN","","Players Era 8 · Las Vegas · final 11:00 PM ESPN · 3rd 2:30 PM · 5th 5:00 PM ESPN · 7th 8:30 PM ESPN2 — depends on results", neutral=True)
-
-# ======== Friday Nov 20 ========
-g("2026-11-20","6:00 PM","CFB","ISU","UCF","FS1","","Big 12 · FBC Mortgage Stadium")
-g("2026-11-20","7:30 PM","CFB","CLEM","DUKE","ESPN","marquee","ACC · Clemson at Duke · Wallace Wade Stadium · Friday night","CLEMSON–DUKE")
-g("2026-11-20","7:30 PM","CFB","BGSU","TOL","ESPN2","","MAC · Battle of I-75")
-g("2026-11-20","8:00 PM","CFB","ORE","MSU","FOX","","Big Ten · #18 Oregon · Spartan Stadium")
-g("2026-11-20","8:00 PM","CFB","UTEP","AF","CW","","Mountain West")
-g("2026-11-20","9:00 PM","CFB","UNM","WYO","FS1","","Mountain West · #23 New Mexico")
-g("2026-11-20","7:00 PM","NBA","CHA","ATLH","HAWKS","","NBA Cup · East Group C · Hornets at Hawks · State Farm Arena · Hornets fans: WAXN 64 / DAZN","NBA CUP")
-g("2026-11-20","7:30 PM","NBA","TOR","DETP","PRIME","marquee","NBA Cup group play · Prime Video exclusive","NBA CUP")
-g("2026-11-20","10:00 PM","NBA","HOUR","DENN","PRIME","marquee","NBA Cup group play · Prime Video exclusive","NBA CUP")
-g("2026-11-20","12:30 PM","NCAAB","MTSU","TEM","ESPN+","","Paradise Jam · St. Thomas, USVI · first round", neutral=True)
-g("2026-11-20","2:00 PM","NCAAB","UAB","GWASH","CBSSN","","Greenbrier Tip-Off · White Sulphur Springs, WV", neutral=True)
-g("2026-11-20","7:00 PM","NCAAB","CCU","TENN","SECN+","","Food City Center · #11 Tennessee")
-g("2026-11-20","7:00 PM","NCAAB","SELA","KENN","ESPN+","","VyStar Arena")
-g("2026-11-20","7:00 PM","NCAAB","GAST","JVST","ESPN+","","Pete Mathews Coliseum, Jacksonville AL")
-g("2026-11-20","TBD","NCAAB","NCST","TBD","CBSSN","","Baha Mar Championship · Nassau · final 9:30 PM or 3rd-place 7:00 PM, both CBS Sports Network", neutral=True)
-g("2026-11-20","8:00 PM","NCAAB","UGA","GT","ESPNU","","Georgia at Georgia Tech · McCamish Pavilion · in-state rivalry","UGA–GT")
-g("2026-11-20","8:00 PM","NCAAB","UK","IU","CBS","","#24 Kentucky vs Indiana · Lucas Oil Stadium, Indianapolis", neutral=True)
-g("2026-11-20","8:00 PM","NCAAB","UCF","VAN","SECN+","","Memorial Gym · #22 Vanderbilt")
-g("2026-11-20","9:00 PM","NCAAB","MRSH","UNC","ACCN","","Dean Smith Center")
-
-# ======== Saturday Nov 21 ========
-g("2026-11-21","12:00 PM","CFB","SYR","BC","ACCN","","ACC · Alumni Stadium")
-g("2026-11-21","12:00 PM","CFB","WAKE","GT","ESPN","marquee","ACC · #11 Wake Forest at Georgia Tech · Bobby Dodd Stadium, Atlanta","WAKE–GT")
-g("2026-11-21","12:00 PM","CFB","ECU","ARMY","CBSSN","","American · Michie Stadium, West Point")
-g("2026-11-21","12:00 PM","CFB","MEM","NAVY","ESPN2","","American · Navy-Marine Corps Memorial Stadium")
-g("2026-11-21","12:00 PM","CFB","UNT","TUL","ESPNU","","American · Yulman Stadium")
-g("2026-11-21","12:00 PM","CFB","BYU","KU","ABC","","Big 12 · #12 BYU · David Booth Kansas Memorial Stadium")
-g("2026-11-21","12:00 PM","CFB","COLO","CINC","ESPN+","","Big 12 · Nippert Stadium")
-g("2026-11-21","12:00 PM","CFB","NW","MINN","FS1","","Big Ten · Huntington Bank Stadium")
-g("2026-11-21","12:00 PM","CFB","OSU","NEB","FOX","","Big Ten · #21 Ohio State · Memorial Stadium, Lincoln")
-g("2026-11-21","12:00 PM","CFB","WIS","PUR","NBC","","Big Ten · Peacock simulcast")
-g("2026-11-21","12:00 PM","CFB","VAN","FLA","SECN","","SEC · Vanderbilt at Florida · The Swamp")
-g("2026-11-21","12:00 PM","CFB","WOF","MISS","SECN+","","SEC · #19 Ole Miss vs FCS Wofford · Vaught-Hemingway Stadium")
-g("2026-11-21","12:30 PM","CFB","UNC","UVA","CW","","ACC · Scott Stadium, Charlottesville")
-g("2026-11-21","1:00 PM","CFB","HOUC","WVU","TNT","","Big 12 · #14 Houston · TNT/truTV")
-g("2026-11-21","1:00 PM","CFB","TNTC","MSST","SECN+","","SEC · FCS Tennessee Tech at Mississippi State")
-g("2026-11-21","1:00 PM","CFB","WKU","LIB","ESPN+","","Conference USA · Williams Stadium")
-g("2026-11-21","2:00 PM","CFB","CLT","TLSA","ESPN+","","American · H.A. Chapman Stadium")
-g("2026-11-21","2:00 PM","CFB","CHAT","ALA","SECN+","","SEC · #7 Alabama vs FCS Chattanooga · Bryant-Denny Stadium")
-g("2026-11-21","2:00 PM","CFB","MTSU","SHSU","ESPN+","","Conference USA · Bowers Stadium")
-g("2026-11-21","2:00 PM","CFB","MOST","JVST","ESPN+","","Conference USA · Burgess-Snow Field")
-g("2026-11-21","2:30 PM","CFB","USF","FAU","ESPN+","","American · Boca Raton")
-g("2026-11-21","2:30 PM","CFB","IOWA","ILL","BTN","","Big Ten · #16 Iowa · Memorial Stadium, Champaign")
-g("2026-11-21","2:30 PM","CFB","ULM","APP","ESPN+","","Sun Belt · Kidd Brewer Stadium")
-g("2026-11-21","3:00 PM","CFB","CCU","ULL","ESPN+","","Sun Belt · Cajun Field")
-g("2026-11-21","3:00 PM","CFB","DEL","NMSU","ESPN+","","Conference USA")
-g("2026-11-21","3:00 PM","CFB","FIU","KENN","ESPN+","","Conference USA · Fifth Third Stadium, Kennesaw")
-g("2026-11-21","3:30 PM","CFB","NCST","FSU","ACCN","","ACC · Doak Campbell Stadium")
-g("2026-11-21","3:30 PM","CFB","TTU","BAY","FOX","","Big 12 · #10 Texas Tech · McLane Stadium")
-g("2026-11-21","3:30 PM","CFB","SAM","AUB","SECN","","SEC · Auburn vs FCS Samford · Jordan-Hare Stadium")
-g("2026-11-21","3:30 PM","CFB","ARK","TEX","ESPN","","SEC · #8 Texas · DKR-Texas Memorial Stadium")
-g("2026-11-21","3:30 PM","CFB","LSU","TENN","ABC","marquee","SEC · #24 LSU at #9 Tennessee · Neyland Stadium","LSU–TENNESSEE")
-g("2026-11-21","3:30 PM","CFB","ODU","CONN","CBSSN","","Non-conference · Rentschler Field")
-g("2026-11-21","3:30 PM","CFB","IU","WASH","PEACOCK","","Big Ten · #6 Indiana · Peacock exclusive (streaming only) · Husky Stadium")
-g("2026-11-21","3:30 PM","CFB","RUT","PSU","FS1","","Big Ten · Beaver Stadium")
-g("2026-11-21","3:30 PM","CFB","UCLA","MICH","CBS","","Big Ten · #4 UCLA at Michigan · The Big House · Paramount+ simulcast")
-g("2026-11-21","3:45 PM","CFB","TAMU","OU","ESPN2","","SEC · Gaylord Family Oklahoma Memorial Stadium")
-g("2026-11-21","4:00 PM","CFB","NIU","NDSU","CW","","Non-conference · Fargodome")
-g("2026-11-21","4:00 PM","CFB","GASO","TROY","ESPN+","","Sun Belt · Veterans Memorial Stadium, Troy")
-g("2026-11-21","4:00 PM","CFB","GAST","MRSH","ESPN+","","Sun Belt · Joan C. Edwards Stadium, Huntington")
-g("2026-11-21","4:00 PM","CFB","USA","USM","ESPN+","","Sun Belt · M.M. Roberts Stadium, Hattiesburg")
-g("2026-11-21","6:00 PM","CFB","WSU","TXST","USA","","Pac-12 · San Marcos")
-g("2026-11-21","6:15 PM","CFB","MD","USC","BTN","","Big Ten · #15 USC · LA Memorial Coliseum")
-g("2026-11-21","7:00 PM","CFB","VT","MIAMI","ESPN","","ACC · #5 Miami · Hard Rock Stadium")
-g("2026-11-21","7:00 PM","CFB","ARIZ","KSU","FS1","","Big 12 · #22 Arizona · Bill Snyder Family Stadium")
-g("2026-11-21","7:00 PM","CFB","UNLV","SJSU","CBSSN","","Mountain West · CEFCU Stadium")
-g("2026-11-21","7:00 PM","CFB","ARST","LT","ESPN+","","Non-conference · Joe Aillet Stadium")
-g("2026-11-21","7:30 PM","CFB","PITT","LOU","ESPN2","","ACC · L&N Federal Credit Union Stadium")
-g("2026-11-21","7:30 PM","CFB","STAN","CAL","ACCN","","ACC · Big Game · California Memorial Stadium")
-g("2026-11-21","7:30 PM","CFB","SMU","ND","NBC","","#25 SMU at #3 Notre Dame · Notre Dame Stadium · Peacock simulcast")
-g("2026-11-21","7:30 PM","CFB","CSU","FRES","CW","","Pac-12 · Valley Children's Stadium")
-g("2026-11-21","7:30 PM","CFB","UGA","SCAR","ABC","marquee","SEC · #1 Georgia at #20 South Carolina · Williams-Brice Stadium, Columbia · ABC primetime","GAME OF THE WEEK")
-g("2026-11-21","7:30 PM","CFB","UK","MIZ","SECN","","SEC · #13 Kentucky · Faurot Field")
-g("2026-11-21","8:00 PM","CFB","UTSA","UAB","ESPNU","","American · Protective Stadium, Birmingham")
-g("2026-11-21","9:00 PM","CFB","UTAH","TCU","FOX","","Big 12 · #2 Utah · Amon G. Carter Stadium")
-g("2026-11-21","9:30 PM","CFB","SDSU","BSU","USA","","Pac-12 · #17 Boise State · Albertsons Stadium")
-g("2026-11-21","10:15 PM","CFB","OKST","ASU","ESPN","","Big 12 · Mountain America Stadium")
-g("2026-11-21","10:30 PM","CFB","USU","ORST","CBSSN","","Pac-12 · Reser Stadium")
-g("2026-11-21","10:30 PM","CFB","HAW","NEV","FS1","","Mountain West · Mackay Stadium")
-g("2026-11-21","7:30 PM","NBA","POR","NYK","NBATV","","Madison Square Garden")
-g("2026-11-21","8:00 PM","NBA","MEMG","MINT","DAZN","","Target Center")
-g("2026-11-21","10:00 PM","NBA","BOS","SAC2","NBATV","","Golden 1 Center")
-g("2026-11-21","1:00 PM","NHL","EDM","CARH","HHN","","Lenovo Center · 1:00 PM matinee · McDavid and the Oilers in Raleigh · Hurricanes Hockey Network")
-g("2026-11-21","6:00 PM","NHL","PITP","NSH","SPOT-NSH","","Bridgestone Arena · Crosby and the Penguins")
-g("2026-11-21","7:00 PM","NCAAB","WCU","WAKE","ACCNX","","LJVM Coliseum · tip listed 7:00 or 2:00 — verify")
-g("2026-11-21","7:00 PM","NCAAB","MICH","VILL","FOX","","#20 Michigan vs Villanova · Xfinity Mobile Arena, Philadelphia", neutral=True)
-g("2026-11-21","11:00 PM","NCAAB","WSU","DUKE","ESPN2","","Acrisure Series · Palm Desert, CA · #2 Duke", neutral=True)
-g("2026-11-21","TBD","NCAAB","MTSU","TBD","ESPN+","","Paradise Jam · St. Thomas · day 2 · opponent and time depend on Friday result", neutral=True)
-
-# ======== Sunday Nov 22 ========
-g("2026-11-22","1:00 PM","NFL","ARI","KC","CBS","","Chiefs at Arrowhead · Paramount+ simulcast"); G[-1]["pop"]=1
-g("2026-11-22","1:00 PM","NFL","BAL","CAR","FOX","","Ravens at Panthers · Bank of America Stadium · Lamar Jackson in Charlotte")
-g("2026-11-22","1:00 PM","NFL","MIA","BUF","FOX","","AFC East rivalry · Highmark Stadium · network listed FOX by NFL.com, CBS by some guides — verify"); G[-1]["pop"]=1
-g("2026-11-22","1:00 PM","NFL","NO","CHI","FOX","","Regional · Soldier Field")
-g("2026-11-22","1:00 PM","NFL","PIT","PHI","CBS","","Pennsylvania rivalry · Lincoln Financial Field · moved to 1:00 by the NFL · Paramount+ simulcast"); G[-1]["pop"]=2
-g("2026-11-22","1:00 PM","NFL","TB","DET","CBS","","Bucs at Lions · Ford Field · network listed CBS by NFL.com, FOX by some guides — verify"); G[-1]["pop"]=2
-g("2026-11-22","1:00 PM","NFL","TEN","DAL","FOX","","Titans at Cowboys · AT&T Stadium")
-g("2026-11-22","4:05 PM","NFL","NYJ","LAC","FOX","","Regional · SoFi Stadium · lone 4:05 game")
-g("2026-11-22","4:25 PM","NFL","JAX","NYG","CBS","","CBS late window · MetLife Stadium · moved to 4:25 by the NFL · Paramount+ simulcast")
-g("2026-11-22","4:25 PM","NFL","LV","DEN","CBS","","CBS late national window · AFC West · Empower Field · Paramount+ simulcast"); G[-1]["pop"]=1
-g("2026-11-22","8:20 PM","NFL","MIN","SF","NBC","marquee","Sunday Night Football · Mexico City · Estadio Banorte (49ers designated home) · Peacock simulcast","SNF · MEXICO CITY")
-g("2026-11-22","3:30 PM","NBA","DETP","ATLH","HAWKS","","State Farm Arena · Sunday matinee")
-g("2026-11-22","12:30 PM","NHL","CARH","NYR","HHN","","Madison Square Garden · 12:30 PM start (moved from 1:00) · Hurricanes Hockey Network")
-g("2026-11-22","5:00 PM","NHL","BUFS","TBL","SPOT-TB","","Benchmark International Arena")
-g("2026-11-22","2:00 PM","NCAAB","EVAN","MEM","ESPN+","","FedExForum · TV not posted — verify")
-g("2026-11-22","7:00 PM","NCAAB","UAB","URI","CBSSN","","Greenbrier Tip-Off · River Division final/placement · TV not posted — verify", neutral=True)
-g("2026-11-22","3:30 PM","NCAAB","VT","OKST","ESPN","","Charleston Classic · TD Arena, Charleston SC", neutral=True)
-
 # ======== Monday Nov 23 ========
 g("2026-11-23","8:15 PM","NFL","CIN","WAS","ESPN","marquee","Monday Night Football · Northwest Stadium, Landover · NFL Week 11","MNF")
 g("2026-11-23","7:00 PM","NBA","MEMG","CHA","HORNETS","","Spectrum Center · Grizzlies at Hornets · Grizzlies fans: DAZN")
 g("2026-11-23","7:30 PM","NBA","BKN","MINT","PEACOCK","marquee","Peacock NBA Monday · Target Center")
+g("2026-11-23","11:00 AM","NCAAB","SBU","APP","ESPN2","","ESPN Events Invitational · Kissimmee, FL", neutral=True)
 g("2026-11-23","1:30 PM","NCAAB","CLT","FGCU","ESPN+","","Fort Myers Tip-Off · Palms Division · TV not posted — verify", neutral=True)
-g("2026-11-23","2:30 PM","NCAAB","CLEM","MISS","ESPN2","","Maui Invitational · Lahaina Civic Center · quarterfinal", neutral=True)
-g("2026-11-23","4:00 PM","NCAAB","GAST","TUL","ESPN+","","Fort Myers Tip-Off · Palms Division · TV not posted — verify", neutral=True)
-g("2026-11-23","5:00 PM","NCAAB","BYU","WASH","ESPN2","","Maui Invitational · #23 BYU · quarterfinal", neutral=True)
-g("2026-11-23","7:00 PM","NCAAB","GASO","NKU","ESPN+","","Truist Arena, Highland Heights KY · time and TV not posted — verify")
-g("2026-11-23","8:00 PM","NCAAB","MONM","UNC","ACCN","","Dean Smith Center · ACCN or ACCNX — verify")
-g("2026-11-23","11:30 PM","NCAAB","ARIZ","CSU","ESPN2","","Maui Invitational · #12 Arizona · quarterfinal", neutral=True)
-g("2026-11-23","TBD","NCAAB","MTSU","TBD","ESPN+","","Paradise Jam · St. Thomas · championship/placement game · time TBD", neutral=True)
+g("2026-11-23","2:30 PM","NCAAB","MISS","CLEM","ESPN2","","Maui Invitational · Lahaina Civic Center · quarterfinal", neutral=True)
+g("2026-11-23","4:00 PM","NCAAB","TUL","GAST","ESPN+","","Fort Myers Tip-Off · Palms Division · TV not posted — verify", neutral=True)
+g("2026-11-23","5:00 PM","NCAAB","WASH","BYU","ESPN2","","Maui Invitational · #21 BYU · quarterfinal", neutral=True)
+g("2026-11-23","7:00 PM","NCAAB","GASO","NKU","ESPN+","","Truist Arena, Highland Heights KY")
+g("2026-11-23","8:00 PM","NCAAB","MONM","UNC","ACCN","","Dean Smith Center")
+g("2026-11-23","9:00 PM","NCAAB","VCU","PROV","ESPNU","","Maui Invitational · quarterfinal", neutral=True)
+g("2026-11-23","11:30 PM","NCAAB","CSU","ARIZ","ESPN2","","Maui Invitational · #12 Arizona · quarterfinal", neutral=True)
+g("2026-11-23","TBD","NCAAB","MTSU","TBD","ESPN+","","Paradise Jam · St. Thomas · placement game (likely 5th place, ~3:00 PM) · time/TV not posted — verify", neutral=True)
+
+# ======== Tuesday Nov 24 ========
+g("2026-11-24","7:00 PM","CFB","KENT","EMU","ESPN+","","MAC · MACtion")
+g("2026-11-24","7:00 PM","CFB","M-OH","WMU","ESPN2","","MAC · MACtion")
+g("2026-11-24","8:00 PM","NBA","BOS","WASW","NBC","marquee","NBA Cup · East Group C · NBC Coast 2 Coast Tuesday · Peacock simulcast","NBA CUP")
+g("2026-11-24","10:00 PM","NBA","DALM","DENN","NBC","marquee","NBA Cup · West Group A · NBC Coast 2 Coast Tuesday · Peacock simulcast","NBA CUP")
+g("2026-11-24","8:00 PM","NHL","VGK","EDM","TNT","marquee","NHL on TNT · Rogers Place · truTV/HBO Max simulcast")
+g("2026-11-24","2:30 PM","NCAAB","CLEM","TBD","ESPN2","","Maui Invitational · semifinal 2:30 PM ESPN2 if Clemson beats Ole Miss; consolation 8:00 PM ESPNU if not", neutral=True)
+g("2026-11-24","3:00 PM","NCAAB","TENN","MD","ESPN","","Players Era · Las Vegas · #14 Tennessee vs Maryland · Michelob ULTRA Arena", neutral=True)
+g("2026-11-24","3:00 PM","NCAAB","TCU","MIAMI","ESPNU","","Players Era · Las Vegas · #17 Miami", neutral=True)
+g("2026-11-24","5:30 PM","NCAAB","CREI","MICH","ESPN","","Players Era · Las Vegas · #18 Michigan", neutral=True)
+g("2026-11-24","6:00 PM","NCAAB","EMU","KENN","FLO","","Cancún Challenge · Riviera Maya, Mexico · FloHoops stream", neutral=True)
+g("2026-11-24","7:00 PM","NCAAB","VAN","OSU","PEACOCK","","#15 Vanderbilt at Ohio State · Schottenstein Center · Peacock/NBCSN")
+g("2026-11-24","7:00 PM","NCAAB","SAM","GT","ACCNX","","McCamish Pavilion · time listed TBA by Georgia Tech — verify")
+g("2026-11-24","7:00 PM","NCAAB","CAMP","CCU","ESPN+","","HTC Center, Conway")
+g("2026-11-24","7:00 PM","NCAAB","GASO","BELL","ESPN+","","Highland Heights KY · time TBA on Georgia Southern site — verify", neutral=True)
+g("2026-11-24","8:00 PM","NCAAB","TTU","LOU","ESPN","marquee","Players Era · Las Vegas · #9 Texas Tech vs #23 Louisville", neutral=True)
+g("2026-11-24","8:00 PM","NCAAB","LIP","AUB","SECN+","","Neville Arena · TV per CBS — verify")
+g("2026-11-24","10:00 PM","NCAAB","BAY","ALA","ESPN2","","Players Era · Las Vegas · #16 Alabama vs Baylor · T-Mobile Arena", neutral=True)
+g("2026-11-24","10:30 PM","NCAAB","ORE","SJU","ESPN","","Players Era · Las Vegas · #13 St. John's", neutral=True)
+g("2026-11-24","11:59 PM","NCAAB","GONZ","KSU","ESPN","","Players Era · Las Vegas · #22 Gonzaga · tips 12:30 AM ET", neutral=True)
+
+# ======== Wednesday Nov 25 ========
+g("2026-11-25","8:00 PM","NFL","GB","LAR","NETFLIX","marquee","Thanksgiving Eve game · Netflix exclusive (streaming only) · SoFi Stadium · NFL Week 12","THANKSGIVING EVE")
+g("2026-11-25","5:00 PM","NBA","MIAH","PHI76","ESPN","marquee","NBA Cup · East Group B · ESPN Thanksgiving Eve tripleheader","NBA CUP")
+g("2026-11-25","7:00 PM","NBA","CHIB","CHA","HORNETS","","NBA Cup · East Group C · Spectrum Center · WSOC 9 / WAXN 64 / DAZN","NBA CUP")
+g("2026-11-25","7:30 PM","NBA","MINT","OKC","ESPN","marquee","NBA Cup · West Group B · Paycom Center","NBA CUP")
+g("2026-11-25","8:00 PM","NBA","LAC2","MEMG","DAZN","","NBA Cup · West Group B · FedExForum","NBA CUP")
+g("2026-11-25","10:00 PM","NBA","SAS","POR","ESPN","marquee","NBA Cup · West Group C · Moda Center","NBA CUP")
+g("2026-11-25","7:00 PM","NHL","CARH","TBL","TNT","marquee","NHL on TNT national exclusive · Hurricanes at Lightning · Benchmark International Arena · truTV/HBO Max simulcast · not on HHN/The Spot","CANES–BOLTS")
+g("2026-11-25","8:00 PM","NHL","NSH","DALS","SPOT-NSH","","American Airlines Center, Dallas")
+g("2026-11-25","11:00 AM","NCAAB","CLT","UNI","ESPN+","","Fort Myers Tip-Off · Palms Division · TV not posted — verify", neutral=True)
+g("2026-11-25","12:00 PM","NCAAB","UVA","MARQ","ESPN","","Battle 4 Atlantis · #4 Virginia · Paradise Island, Bahamas", neutral=True)
+g("2026-11-25","2:00 PM","NCAAB","ASU","LSU","CBSSN","","Acrisure Series · Palm Springs · #25 LSU", neutral=True)
+g("2026-11-25","2:30 PM","NCAAB","CLEM","TBD","ESPN","","Maui Invitational · championship 2:30 PM ESPN if 2-0 · 3rd place 5:30 PM ESPN2 · 5th place 10:00 PM ESPN2 · 7th place 12:30 AM ESPN2", neutral=True)
+g("2026-11-25","2:30 PM","NCAAB","TAMU","XAV","ESPN2","","Battle 4 Atlantis", neutral=True)
+g("2026-11-25","4:00 PM","NCAAB","FGCU","GAST","ESPN+","","Fort Myers Tip-Off · Palms Division · TV not posted — verify", neutral=True)
+g("2026-11-25","4:30 PM","NCAAB","SCAR","USC","CBSSN","","Acrisure Series · Palm Springs · South Carolina vs #18 USC", neutral=True)
+g("2026-11-25","5:00 PM","NCAAB","MEM","PSU","ESPNU","","Battle 4 Atlantis · Memphis vs Penn State", neutral=True)
+g("2026-11-25","7:00 PM","NCAAB","DUKE","CONN","PRIME","marquee","#5 Duke vs #3 UConn · T-Mobile Arena, Las Vegas · Prime Video exclusive (streaming only)","DUKE–UCONN")
+g("2026-11-25","7:00 PM","NCAAB","NORF","NCST","ACCNX","","Lenovo Center · TV per CBS — verify")
+g("2026-11-25","7:30 PM","NCAAB","WAKE","MSST","ESPN2","","Battle 4 Atlantis · Wake Forest vs Mississippi State", neutral=True)
+g("2026-11-25","TBD","NCAAB","KENN","TBD","FLO","","Cancún Challenge · day 2 · 6:00 PM if Kennesaw lost Tue, 8:30 PM if it won · FloHoops", neutral=True)
+
+# ======== Thursday Nov 26 — Thanksgiving ========
+g("2026-11-26","1:00 PM","NFL","CHI","DET","CBS","marquee","Thanksgiving Day · Bears at Lions · Ford Field · both 7-2 · Paramount+ simulcast","THANKSGIVING")
+g("2026-11-26","4:30 PM","NFL","PHI","DAL","FOX","marquee","Thanksgiving Day · Eagles at Cowboys · AT&T Stadium","THANKSGIVING")
+g("2026-11-26","8:20 PM","NFL","KC","BUF","NBC","marquee","Thanksgiving night · Chiefs at Bills · Mahomes vs Allen · Highmark Stadium · Peacock simulcast","THANKSGIVING")
+g("2026-11-26","8:00 PM","CFB","TCU","TTU","ESPN","","Big 12 · #9 Texas Tech · Jones AT&T Stadium · only college game on Thanksgiving")
+g("2026-11-26","11:00 AM","NCAAB","UGA","CINC","ESPN","","ESPN Events Invitational · Kissimmee, FL · Georgia vs Cincinnati", neutral=True)
+g("2026-11-26","12:00 PM","NCAAB","PUR","OU","FOX","","Fort Myers Tip-Off · Beach Division · FOX broadcast — verify", neutral=True)
+g("2026-11-26","1:00 PM","NCAAB","TENN","TBD","ESPN","","Players Era · Las Vegas · semifinal 3:30 PM ESPN if Tennessee beat Maryland; consolation 1:00 PM ESPN if not", neutral=True)
+g("2026-11-26","1:30 PM","NCAAB","BC","UCF","ESPN2","","ESPN Events Invitational · Kissimmee", neutral=True)
+g("2026-11-26","2:00 PM","NCAAB","SCAR","ASU","CBSSN","","Acrisure Series · Palm Springs", neutral=True)
+g("2026-11-26","2:30 PM","NCAAB","TEX","GTWN","FS1","","Rady Children's Invitational · San Diego · #6 Texas", neutral=True)
+g("2026-11-26","4:30 PM","NCAAB","ARK","MSU","CBS","marquee","CBS Sports Thanksgiving Classic · #20 Arkansas vs #2 Michigan State · Little Caesars Arena, Detroit", neutral=True)
+g("2026-11-26","5:00 PM","NCAAB","SMC","UCLA","FS1","","Rady Children's Invitational · San Diego · #7 UCLA", neutral=True)
+g("2026-11-26","6:00 PM","NCAAB","ALA","TBD","ESPN","","Players Era · Las Vegas · semifinal 11:30 PM ESPN if Alabama beat Baylor; consolation 9:00 PM ESPNU if not — verify", neutral=True)
+g("2026-11-26","7:00 PM","NCAAB","SMU","LSU","CBSSN","","Acrisure Series · Palm Springs · #25 LSU", neutral=True)
+
+# ======== Friday Nov 27 — Black Friday ========
+g("2026-11-27","3:00 PM","NFL","DEN","PIT","PRIME","marquee","Black Friday game · Prime Video exclusive (streaming only) · Broncos at Steelers · Acrisure Stadium","BLACK FRIDAY"); G[-1]["pop"]=3
+g("2026-11-27","12:00 PM","CFB","NEB","IOWA","CBS","","Big Ten · Heroes Game · #13 Iowa · Kinnick Stadium · Paramount+ simulcast")
+g("2026-11-27","12:00 PM","CFB","MSST","MISS","ABC","marquee","SEC · Egg Bowl · #23 Ole Miss · Vaught-Hemingway Stadium","EGG BOWL")
+g("2026-11-27","12:00 PM","CFB","BUFF","AKR","CBSSN","","MAC")
+g("2026-11-27","12:00 PM","CFB","TOL","OHIO","ESPNU","","MAC")
+g("2026-11-27","12:00 PM","CFB","TLSA","UTSA","ESPN","","American · Alamodome")
+g("2026-11-27","3:00 PM","CFB","APP","USA","ESPN+","","Sun Belt · Hancock Whitney Stadium, Mobile")
+g("2026-11-27","3:30 PM","CFB","FLA","FSU","ABC","marquee","Sunshine Showdown · #20 Florida at Florida State · Doak Campbell Stadium","FLORIDA–FSU")
+g("2026-11-27","3:30 PM","CFB","TEM","MEM","ESPN","","American · Simmons Bank Liberty Stadium, Memphis")
+g("2026-11-27","3:30 PM","CFB","NDSU","SJSU","CBSSN","","Non-conference · FCS North Dakota State at San José State")
+g("2026-11-27","4:30 PM","CFB","AF","UNM","CW","","Mountain West")
+g("2026-11-27","7:30 PM","CFB","MINN","WIS","NBC","","Big Ten · Paul Bunyan's Axe · Camp Randall · Peacock simulcast")
+g("2026-11-27","7:30 PM","CFB","TEX","TAMU","ABC","marquee","SEC · Lone Star Showdown · #5 Texas at Texas A&M · Kyle Field","LONE STAR SHOWDOWN")
+g("2026-11-27","9:00 PM","CFB","WVU","UTAH","FOX","","Big 12 · #2 Utah · Rice-Eccles Stadium")
+g("2026-11-27","7:00 PM","NBA","MIAH","NYK","PRIME","marquee","NBA Cup · East Group B · final night of group play · Prime Video exclusive","NBA CUP")
+g("2026-11-27","8:00 PM","NBA","ATLH","BOS","HAWKS","","NBA Cup · East Group C · Hawks at Celtics · TD Garden · WANF 46","NBA CUP")
+g("2026-11-27","8:30 PM","NBA","MEMG","MINT","DAZN","","NBA Cup · West Group B · Target Center","NBA CUP")
+g("2026-11-27","9:30 PM","NBA","LAL","SAS","PRIME","marquee","NBA Cup · West Group C · Prime Video exclusive","NBA CUP")
+g("2026-11-27","1:00 PM","NHL","UTAM","NSH","SPOT-NSH","","Bridgestone Arena · Black Friday matinee (noon CT)")
+g("2026-11-27","3:00 PM","NHL","OTT","TBL","SPOT-TB","","Benchmark International Arena · Black Friday matinee")
+g("2026-11-27","5:30 PM","NHL","NYR","CHIH","TNT","marquee","NHL on TNT Thanksgiving Showdown doubleheader · United Center · truTV/HBO Max simulcast")
+g("2026-11-27","8:00 PM","NHL","PITP","BUFS","TNT","marquee","NHL on TNT Thanksgiving Showdown doubleheader · KeyBank Center · truTV/HBO Max simulcast")
+g("2026-11-27","11:00 AM","NCAAB","UVA","XAV","ESPN2","","Battle 4 Atlantis · #4 Virginia", neutral=True)
+g("2026-11-27","TBD","NCAAB","WAKE","TBD","ACCN","","Battle 4 Atlantis · Wake Forest vs Memphis or Penn State · 1:30 PM or 7:30 PM ACC Network — set after Wednesday", neutral=True)
+g("2026-11-27","TBD","NCAAB","MEM","TBD","SECN","","Battle 4 Atlantis · Memphis vs Wake Forest or Mississippi State · 1:30 PM or 7:30 PM · ACCN or SEC Network — set after Wednesday", neutral=True)
+g("2026-11-27","2:00 PM","NCAAB","SOU","VAN","SECN+","","Memorial Gym · #15 Vanderbilt")
+g("2026-11-27","3:00 PM","NCAAB","AUM","UAB","ESPN+","","Bartow Arena")
+g("2026-11-27","5:00 PM","NCAAB","VILL","KU","ESPN2","","Allen Fieldhouse · #11 Kansas")
+g("2026-11-27","5:00 PM","NCAAB","TEX","UCLA","FOX","","Rady Children's Invitational championship 5:00 PM FOX if both win Thursday (#6 Texas vs #7 UCLA) · 3rd place 2:30 PM FOX", neutral=True)
+g("2026-11-27","7:00 PM","NCAAB","WVU","UNC","ESPN","marquee","Dick Vitale Invitational · Spectrum Center, Charlotte · West Virginia vs North Carolina","UNC IN CHARLOTTE")
+g("2026-11-27","7:00 PM","NCAAB","UCF","UGA","ESPN2","","ESPN Events Invitational · Kissimmee, FL", neutral=True)
+g("2026-11-27","7:30 PM","NCAAB","OAK","HOUC","CBSSN","","Fertitta Center · #8 Houston")
+g("2026-11-27","9:00 PM","NCAAB","WICH","UK","ESPN2","","Rupp Arena")
+g("2026-11-27","TBD","NCAAB","TENN","TBD","ESPN","","Players Era · Las Vegas · bracket final 9:00 PM ESPN · 3rd 1:00 PM ESPN2 · 5th 11:30 PM ESPN2 · 7th 3:30 PM ESPNU — depends on results", neutral=True)
+g("2026-11-27","TBD","NCAAB","ALA","TBD","ESPN","","Players Era · Las Vegas · bracket final 11:00 PM ESPN · 3rd 3:00 PM ESPN2 · 5th 8:30 PM ESPNU · 7th 5:30 PM ESPNU — depends on results", neutral=True)
+
+# ======== Saturday Nov 28 — Rivalry Week ========
+g("2026-11-28","12:00 PM","CFB","ND","SYR","ABC","","#3 Notre Dame at Syracuse · JMA Wireless Dome")
+g("2026-11-28","12:00 PM","CFB","BC","MIAMI","ESPN","","ACC · #4 Miami · Hard Rock Stadium")
+g("2026-11-28","12:00 PM","CFB","LOU","UK","ESPN2","","Governor's Cup · #18 Louisville at Kentucky · Kroger Field")
+g("2026-11-28","12:00 PM","CFB","NCST","UNC","ACCN","marquee","ACC · NC State at North Carolina · Kenan Stadium · in-state rivalry","STATE–CAROLINA")
+g("2026-11-28","12:00 PM","CFB","MICH","OSU","FOX","marquee","Big Ten · The Game · Michigan at #25 Ohio State · Ohio Stadium · Big Noon Kickoff","THE GAME")
+g("2026-11-28","12:00 PM","CFB","LT","GASO","ESPNU","","Sun Belt · Paulson Stadium, Statesboro")
+g("2026-11-28","12:00 PM","CFB","NAVY","CLT","ESPN+","","American · Jerry Richardson Stadium, Charlotte")
+g("2026-11-28","12:00 PM","CFB","CONN","WYO","FS1","","Non-conference")
+g("2026-11-28","12:00 PM","CFB","CMU","BALL","CBSSN","","MAC")
+g("2026-11-28","12:30 PM","CFB","ILL","NW","BTN","","Big Ten · Land of Lincoln Trophy")
+g("2026-11-28","12:45 PM","CFB","LSU","ARK","SECN","","SEC · Battle for the Golden Boot")
+g("2026-11-28","1:00 PM","CFB","KENN","WKU","ESPN+","","Conference USA · Bowling Green, KY")
+g("2026-11-28","1:00 PM","CFB","FAU","ECU","ESPN+","","American · Dowdy-Ficklen Stadium")
+g("2026-11-28","1:00 PM","CFB","MRSH","ULM","ESPN+","","Sun Belt")
+g("2026-11-28","1:00 PM","CFB","USM","ODU","ESPN+","","Sun Belt")
+g("2026-11-28","2:00 PM","CFB","ARMY","RICE","ESPN+","","American")
+g("2026-11-28","2:00 PM","CFB","KSU","ISU","ESPN+","","Big 12 · Farmageddon")
+g("2026-11-28","2:00 PM","CFB","UCF","COLO","TNT","","Big 12 · TNT/truTV")
+g("2026-11-28","2:00 PM","CFB","LIB","MOST","ESPN+","","Conference USA · #21 Liberty")
+g("2026-11-28","2:00 PM","CFB","NMSU","MTSU","ESPN+","","Conference USA · Floyd Stadium, Murfreesboro")
+g("2026-11-28","2:00 PM","CFB","SHSU","FIU","ESPN+","","Conference USA")
+g("2026-11-28","2:00 PM","CFB","CCU","JMU","ESPN+","","Sun Belt · Bridgeforth Stadium, Harrisonburg")
+g("2026-11-28","2:00 PM","CFB","ULL","GAST","ESPN+","","Sun Belt · Center Parc Stadium, Atlanta")
+g("2026-11-28","3:00 PM","CFB","UVA","VT","CW","","ACC · Commonwealth Cup · Lane Stadium")
+g("2026-11-28","3:00 PM","CFB","SCAR","CLEM","ESPN2","marquee","Palmetto Bowl · South Carolina at Clemson · Memorial Stadium (Death Valley)","PALMETTO BOWL")
+g("2026-11-28","3:00 PM","CFB","TROY","ARST","ESPN+","","Sun Belt")
+g("2026-11-28","3:30 PM","CFB","DUKE","WAKE","ESPN","marquee","ACC · Duke at #8 Wake Forest · Allegacy Stadium, Winston-Salem · ESPN College GameDay on site","GAMEDAY")
+g("2026-11-28","3:30 PM","CFB","GT","UGA","ABC","marquee","Clean Old-Fashioned Hate · Georgia Tech at #1 Georgia · Sanford Stadium, Athens","TECH–GEORGIA")
+g("2026-11-28","3:30 PM","CFB","SMU","STAN","ACCN","","ACC")
+g("2026-11-28","3:30 PM","CFB","CINC","BYU","FOX","","Big 12 · #11 BYU · LaVell Edwards Stadium")
+g("2026-11-28","3:30 PM","CFB","TUL","USF","ESPN+","","American")
+g("2026-11-28","3:30 PM","CFB","PSU","MD","FS1","","Big Ten")
+g("2026-11-28","3:30 PM","CFB","USC","UCLA","CBS","marquee","Big Ten · #15 USC at #10 UCLA · Rose Bowl · Victory Bell · Paramount+ simulcast","USC–UCLA")
+g("2026-11-28","3:30 PM","CFB","UMASS","BGSU","ESPN+","","MAC")
+g("2026-11-28","3:30 PM","CFB","JVST","DEL","CBSSN","","Conference USA · Delaware Stadium, Newark DE")
+g("2026-11-28","3:30 PM","CFB","UTEP","NIU","MW+","","Mountain West · streaming only")
+g("2026-11-28","4:00 PM","CFB","UAB","UNT","ESPNU","","American · DATCU Stadium, Denton")
+g("2026-11-28","4:15 PM","CFB","MSU","RUT","BTN","","Big Ten")
+g("2026-11-28","4:15 PM","CFB","OU","MIZ","SECN","","SEC · #19 Oklahoma at #24 Missouri · Faurot Field")
+g("2026-11-28","6:00 PM","CFB","BSU","CSU","USA","","Pac-12 · #22 Boise State")
+g("2026-11-28","6:15 PM","CFB","KU","OKST","ESPN2","","Big 12")
+g("2026-11-28","6:30 PM","CFB","SDSU","WSU","CW","","Pac-12")
+g("2026-11-28","7:00 PM","CFB","PUR","IU","FS1","","Big Ten · Old Oaken Bucket · #12 Indiana")
+g("2026-11-28","7:00 PM","CFB","TENN","VAN","ESPN","","SEC · #7 Tennessee at Vanderbilt · FirstBank Stadium, Nashville · in-state rivalry","VOLS–VANDY")
+g("2026-11-28","7:30 PM","CFB","PITT","CAL","ACCN","","ACC")
+g("2026-11-28","7:30 PM","CFB","WASH","ORE","NBC","","Big Ten · #14 Oregon · Autzen Stadium · Peacock simulcast")
+g("2026-11-28","7:30 PM","CFB","AUB","ALA","ABC","marquee","Iron Bowl · Auburn at #6 Alabama · Bryant-Denny Stadium · ABC Saturday Night Football · Alabama still alive for the SEC title game","IRON BOWL")
+g("2026-11-28","9:00 PM","CFB","ASU","ARIZ","FOX","","Big 12 · Territorial Cup · #16 Arizona")
+g("2026-11-28","9:00 PM","CFB","NEV","UNLV","CBSSN","","Mountain West · Fremont Cannon")
+g("2026-11-28","9:30 PM","CFB","TXST","USU","USA","","Pac-12")
+g("2026-11-28","9:30 PM","CFB","BAY","HOUC","ESPN2","","Big 12 · #17 Houston")
+g("2026-11-28","10:00 PM","CFB","ORST","FRES","CW","","Pac-12")
+g("2026-11-28","6:00 PM","NBA","BKN","CHA","HORNETS","","Spectrum Center · WSOC 9 / WAXN 64 / DAZN")
+g("2026-11-28","6:00 PM","NHL","TBL","FLAP","SPOT-TB","","Amerant Bank Arena, Sunrise · Battle of Florida")
+g("2026-11-28","7:00 PM","NHL","OTT","CARH","HHN","","Lenovo Center · Hurricanes Hockey Network")
+g("2026-11-28","7:00 PM","NHL","NSH","DETR","SPOT-NSH","","Little Caesars Arena")
+g("2026-11-28","12:00 PM","NCAAB","ELON","NCST","ACCNX","","Lenovo Center")
+g("2026-11-28","1:00 PM","NCAAB","ALCN","GT","ACCNX","","McCamish Pavilion · time listed TBA by Georgia Tech — verify")
+g("2026-11-28","2:00 PM","NCAAB","GASO","UNCA","ESPN+","","Kimmel Arena, Asheville")
+g("2026-11-28","3:00 PM","NCAAB","WIU","CCU","ESPN+","","HTC Center, Conway")
+g("2026-11-28","6:30 PM","NCAAB","TFC","MTSU","ESPN+","","Murphy Center · TV not posted — verify")
+g("2026-11-28","10:30 PM","NCAAB","TBD","TBD","ESPN","","Players Era championship · Las Vegas · Tennessee or Alabama possible", neutral=True)
+
+# ======== Sunday Nov 29 ========
+g("2026-11-29","1:00 PM","NFL","NO","CIN","CBS","","Saints at Bengals · Paycor Stadium · Paramount+ simulcast"); G[-1]["pop"]=1
+g("2026-11-29","1:00 PM","NFL","BAL","HOU","CBS","","Ravens at Texans · NRG Stadium · Paramount+ simulcast")
+g("2026-11-29","1:00 PM","NFL","NYG","IND","FOX","","Giants at Colts · Lucas Oil Stadium")
+g("2026-11-29","1:00 PM","NFL","NYJ","MIA","CBS","","AFC East · Hard Rock Stadium")
+g("2026-11-29","1:00 PM","NFL","ATL","MIN","FOX","","Falcons at Vikings · U.S. Bank Stadium"); G[-1]["pop"]=2
+g("2026-11-29","1:00 PM","NFL","TEN","JAX","FOX","","Titans at Jaguars · EverBank Stadium · flexed to 1:00 FOX from 4:05 CBS")
+g("2026-11-29","4:05 PM","NFL","NE","LAC","CBS","","Patriots at Chargers · SoFi Stadium · flexed out of SNF · lone CBS late game · Paramount+ simulcast"); G[-1]["pop"]=1
+g("2026-11-29","4:25 PM","NFL","WAS","ARI","FOX","","Regional · State Farm Stadium")
+g("2026-11-29","4:25 PM","NFL","SEA","SF","FOX","","FOX late national window · NFC West · Seahawks at 49ers · Levi's Stadium"); G[-1]["pop"]=2
+g("2026-11-29","8:20 PM","NFL","LV","CLE","NBC","marquee","Sunday Night Football · Raiders at Browns · flexed into SNF · Huntington Bank Field · Peacock simulcast","SNF")
+g("2026-11-29","4:00 PM","NBA","LAL","MEMG","DAZN","","FedExForum · Lakers at Grizzlies · DAZN (ABC24 simulcast not confirmed)")
+g("2026-11-29","6:00 PM","NBA","ATLH","NYK","HAWKS","","Madison Square Garden · WANF 46")
+g("2026-11-29","1:00 PM","NCAAB","MEM","DAY","ESPN","","A-10/American Showcase · Nationwide Arena, Columbus OH", neutral=True)
+g("2026-11-29","2:00 PM","NCAAB","GASO","MER","ESPN+","","Hawkins Arena, Macon")
+g("2026-11-29","2:00 PM","NCAAB","ULM","TUL","ESPN2","","Devlin Fieldhouse, New Orleans")
+g("2026-11-29","3:00 PM","NCAAB","WCU","CLT","ESPN+","","Halton Arena, Charlotte")
+g("2026-11-29","3:30 PM","NCAAB","SLU","USF","ESPN","","A-10/American Showcase · Columbus OH", neutral=True)
+
+# ======== Monday Nov 30 ========
+g("2026-11-30","8:15 PM","NFL","CAR","TB","ESPN","marquee","Monday Night Football · Panthers at Buccaneers · NFC South · Raymond James Stadium · NFL Week 12","MNF")
+g("2026-11-30","7:00 PM","NBA","WASW","CHA","HORNETS","","Spectrum Center · WSOC 9 / WAXN 64 / DAZN")
+g("2026-11-30","7:30 PM","NBA","LAL","HOUR","PEACOCK","marquee","Peacock NBA Monday · Toyota Center")
+g("2026-11-30","1:00 PM","NHL","OTT","NSH","SPOT-NSH","","Bridgestone Arena · Monday matinee (noon CT)")
+g("2026-11-30","7:00 PM","NHL","CARH","NYR","HHN","","Madison Square Garden · Hurricanes Hockey Network")
+g("2026-11-30","7:00 PM","NCAAB","FAMU","KENN","ESPN+","","KSU Convocation Center · TV not posted — verify")
 
 for i,x in enumerate(G): x["id"] = i
 
@@ -576,6 +617,9 @@ NETS = {
  "FDSN-SUN":{"label":"FanDuel Sports Sun (Tampa market) · out of market: ESPN+ (app)","ch":"stream","inGuide":False},
  "PEACOCK":{"label":"Peacock (app)","ch":"stream","inGuide":False},
  "SPOT-TB":{"label":"The Spot Tampa Bay 66 (OTA) · out of market: ESPN+ (app)","ch":"66","inGuide":False},
+ "NETFLIX":{"label":"Netflix (app)","ch":"stream","inGuide":False},
+ "FLO":  {"label":"FloHoops (app)","ch":"stream","inGuide":False},
+ "MW+":  {"label":"Mountain West Network (stream)","ch":"stream","inGuide":False},
 }
 
 # ---------------- 17 Locations ----------------
