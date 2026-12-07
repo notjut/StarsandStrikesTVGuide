@@ -333,13 +333,13 @@ footer .wrap{padding-block:0 30px;font-size:12px;color:var(--muted)}
     const fe=document.getElementById('features'); fe.innerHTML='';
     if(!mains.length) fe.innerHTML='<div class="empty">No featured games on this day. Run the side feeds.</div>';
     mains.forEach(({g,why,sound})=>{
-      const c=channel(g,loc); const neutral=g.neutral;
+      const c=channel(g,loc); const neutral=g.neutral; const RK = g.sport==='NCAAB'?APBB:(g.sport==='CFB'?AP:{});
       fe.insertAdjacentHTML('beforeend',
         '<article class="feat'+(g.tier==='champ'?' champ':'')+'">'+
         '<div class="top"><div class="time">'+fmt(g.time,loc.tz)+'<small>'+(g.time==='TBD'?'time to be announced':loc.tz)+' · '+(SPORT_LABEL[g.sport]||g.sport)+'</small>'+(sound?'<span class="snd">'+sound+'</span>':'')+'</div>'+(g.label?'<span class="lbl">'+g.label+'</span>':'')+'</div>'+
-        '<div class="matchup"><div class="team">'+badge(g.away)+'<div class="nm">'+(AP[g.away]?'<span class="rk">#'+AP[g.away]+'</span> ':'')+T[g.away].name+'</div></div>'+
+        '<div class="matchup"><div class="team">'+badge(g.away)+'<div class="nm">'+(RK[g.away]?'<span class="rk">#'+RK[g.away]+'</span> ':'')+T[g.away].name+'</div></div>'+
         '<div class="vs">'+(neutral?'VS':'@')+'</div>'+
-        '<div class="team">'+badge(g.home)+'<div class="nm">'+(AP[g.home]?'<span class="rk">#'+AP[g.home]+'</span> ':'')+T[g.home].name+'</div></div></div>'+
+        '<div class="team">'+badge(g.home)+'<div class="nm">'+(RK[g.home]?'<span class="rk">#'+RK[g.home]+'</span> ':'')+T[g.home].name+'</div></div></div>'+
         (g.note?'<div class="nt">'+g.note+'</div>':'')+
         '<div class="where"><div class="chan">'+c.ch+(c.verify?' *':'')+'<small>'+c.sub+(c.stream?' · needs streaming login':'')+'</small></div><div class="why">'+why.map(w=>'<span>'+w+'</span>').join('')+'</div></div>'+
         '</article>');
@@ -353,11 +353,11 @@ footer .wrap{padding-block:0 30px;font-size:12px;color:var(--muted)}
     const tb=document.getElementById('tbody'); tb.innerHTML='';
     const rows=games.filter(g=>filter==='ALL'||!sports.includes(filter)||g.sport===filter).sort((a,b)=>mins(a.time)-mins(b.time) || (mainIds.has(b.id)-mainIds.has(a.id)));
     if(!rows.length) tb.innerHTML='<tr><td colspan="5" style="color:var(--muted)">No games.</td></tr>';
-    rows.forEach(g=>{
+    rows.forEach(g=>{ const RK = g.sport==='NCAAB'?APBB:(g.sport==='CFB'?AP:{});
       const c=channel(g,loc); const isMain=mainIds.has(g.id);
       const tags=[]; if(isMain) tags.push('<span class="tag main">Main</span>'); if(g.tier==='champ') tags.push('<span class="tag champ">Postseason</span>'); if(c.stream) tags.push('<span class="tag stream">Streaming</span>'); if(c.verify) tags.push('<span class="tag verify">Verify ch.</span>');
       tb.insertAdjacentHTML('beforeend','<tr'+(isMain?' class="is-main"':'')+'><td class="t">'+fmt(g.time,loc.tz)+'<small>'+(SPORT_LABEL[g.sport]||g.sport)+'</small></td>'+
-        '<td><div class="mu">'+badge(g.away,true)+badge(g.home,true)+'<div><div class="nm">'+(AP[g.away]?'<span class="rk">#'+AP[g.away]+'</span> ':'')+T[g.away].name+' <b>'+(g.neutral?'vs':'@')+'</b> '+(AP[g.home]?'<span class="rk">#'+AP[g.home]+'</span> ':'')+T[g.home].name+'</div>'+(g.note?'<div class="sub">'+g.note+'</div>':'')+'</div></div></td>'+
+        '<td><div class="mu">'+badge(g.away,true)+badge(g.home,true)+'<div><div class="nm">'+(RK[g.away]?'<span class="rk">#'+RK[g.away]+'</span> ':'')+T[g.away].name+' <b>'+(g.neutral?'vs':'@')+'</b> '+(RK[g.home]?'<span class="rk">#'+RK[g.home]+'</span> ':'')+T[g.home].name+'</div>'+(g.note?'<div class="sub">'+g.note+'</div>':'')+'</div></div></td>'+
         '<td>'+NETS[g.net].label+'</td><td class="ch">'+c.ch+'<small>'+(c.sub!==NETS[g.net].label?c.sub:'')+'</small></td><td>'+tags.join(' ')+'</td></tr>');
     });
 

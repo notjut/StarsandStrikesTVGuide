@@ -2,10 +2,10 @@ import json, base64, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 WEEK = {
-    "label": "Week of Nov 30–Dec 7, 2026",
-    "sub": "NFL Week 13 · Conference Championship Weekend Dec 4–5 (SEC title game in Atlanta) · NBA Cup quarterfinals · SEC/ACC Challenge hoops · NHL",
-    "updated": "Mon Nov 30, 2026",
-    "start": "2026-11-30", "end": "2026-12-07",
+    "label": "Week of Dec 7–14, 2026",
+    "sub": "NFL Week 14 · Army–Navy Sat Dec 12 (CBS) · NBA Cup semifinals Tue (Celtics at Hawks, Spurs at Grizzlies) & Cup Final Fri · Jimmy V Classic Tue (Georgia–Duke) · Celebration Bowl in Atlanta · FCS quarterfinals · Heisman Sat 7 PM ABC",
+    "updated": "Mon Dec 7, 2026",
+    "start": "2026-12-07", "end": "2026-12-14",
 }
 
 # ---------------- Teams: abbr, primary, secondary (text color auto) ----------------
@@ -351,8 +351,24 @@ t("UTM","UT Martin Skyhawks","UTM","#0A2240","#FF8200","CFB")
 t("LEM","Le Moyne Dolphins","LEM","#00563F","#FFC72C","CFB")
 t("UNA","North Alabama Lions","UNA","#46166B","#FFC72C","CFB")
 t("BUT","Butler Bulldogs","BUT","#13294B","#FFFFFF","CFB")
-# AP Top 25 football — poll released Sun Nov 29, 2026 (final regular-season poll; Georgia 58 first-place votes)
-AP = {"UGA":1,"UTAH":2,"ND":3,"MIAMI":4,"TEX":5,"TENN":6,"WAKE":7,"TTU":8,"BYU":9,"IU":10,"IOWA":11,"USC":12,"ALA":13,"ARIZ":14,"UCLA":15,"HOUC":16,"OU":17,"FLA":18,"WASH":19,"OSU":20,"ORE":21,"LIB":22,"BSU":23,"MISS":24,"AUB":25}
+# FCS playoff / college basketball opponents (added Dec 7, 2026)
+t("SCST","South Carolina State Bulldogs","SCSU","#8C2232","#002D62","CFB")
+t("MTST","Montana State Bobcats","MTST","#003F87","#B9975B","CFB")
+t("YSU","Youngstown State Penguins","YSU","#C8102E","#FFFFFF","CFB")
+t("SDST","South Dakota State Jackrabbits","SDST","#0032A0","#FFD100","CFB")
+t("SFA","Stephen F. Austin Lumberjacks","SFA","#582C83","#FFFFFF","CFB")
+t("TARL","Tarleton State Texans","TARL","#4F2D7F","#FFFFFF","CFB")
+t("HAMP","Hampton Pirates","HAMP","#0067AC","#FFFFFF","CFB")
+t("BRY","Bryant Bulldogs","BRY","#000000","#B59A57","CFB")
+t("UNCG","UNC Greensboro Spartans","UNCG","#0F2044","#FFB71B","CFB")
+t("GCU","Grand Canyon Antelopes","GCU","#522398","#000000","CFB")
+t("UWG","West Georgia Wolves","UWG","#0039A6","#C8102E","CFB")
+t("TXSO","Texas Southern Tigers","TXSO","#7A0019","#999999","CFB")
+t("UNCW","UNC Wilmington Seahawks","UNCW","#006666","#F6BE00","CFB")
+t("CARU","Carolina University Bruins","CARU","#00205B","#A2AAAD","CFB")
+t("ALST","Alabama State Hornets","ALST","#000000","#C99700","CFB")
+# AP Top 25 football — final regular-season poll released Sun Dec 6, 2026 (Georgia 57 first-place votes, Utah 9)
+AP = {"UGA":1,"UTAH":2,"ND":3,"WAKE":4,"TEX":5,"MIAMI":6,"TENN":7,"IU":8,"TTU":9,"BYU":10,"IOWA":11,"USC":12,"ALA":13,"ARIZ":14,"UCLA":15,"HOUC":16,"OU":17,"FLA":18,"WASH":19,"ORE":20,"BSU":21,"OSU":22,"AUB":23,"MISS":24,"UNM":25}
 
 # ---- short display names (team name without the mascot) for "Local:" chips and off-week notes
 _MULTI = ["Crimson Tide","Blue Devils","Yellow Jackets","Fighting Irish","Demon Deacons","Wolf Pack","Red Raiders","Fighting Illini",
@@ -370,8 +386,8 @@ for _k,_t in T.items():
     else:
         _t["short"] = base                                # college: school ("Alabama", "Georgia Tech")
 
-# AP men's basketball poll — released Mon Nov 23, 2026 (Nov 30 poll posts ~noon ET, after this build; Memphis and Alabama likely to drop, Duke/Louisville to rise)
-APBB = {"HOUC":1,"UVA":2,"FLA":3,"ILL":4,"TTU":5,"UCLA":6,"TEX":7,"ARIZ":8,"TENN":9,"CONN":10,"MSU":11,"KU":12,"SJU":13,"VAN":14,"ALA":15,"DUKE":16,"MIAMI":17,"USC":18,"BYU":19,"LSU":20,"NEB":21,"GONZ":22,"IU":23,"MEM":24,"LOU":25}
+# AP men's basketball poll — released Mon Nov 30, 2026 (the Dec 7 poll posts ~noon ET, after this build; Virginia and Tennessee lost over the weekend, Kentucky/Duke/NC State likely to rise)
+APBB = {"HOUC":1,"UVA":2,"FLA":3,"ILL":4,"TEX":5,"ARIZ":6,"LOU":7,"MSU":8,"TTU":9,"KU":10,"TENN":11,"VAN":12,"DUKE":13,"UCLA":14,"SJU":15,"CONN":16,"LSU":17,"NEB":18,"IU":19,"MIAMI":20,"BYU":21,"USC":22,"MISS":23,"ALA":24,"PITT":25}
 
 # ---------------- Games ----------------
 # fields: date, time (ET, "H:MM AM/PM"), sport, away, home, net, tier ('champ'|'marquee'|''), note, label
@@ -380,136 +396,120 @@ def g(date, time, sport, away, home, net, tier="", note="", label="", neutral=Fa
     G.append({"date": date, "time": time, "sport": sport, "away": away, "home": home, "net": net,
               "tier": tier, "note": note, "label": label, "neutral": neutral})
 
-# ======== Monday Nov 30 ========
-g("2026-11-30","8:15 PM","NFL","CAR","TB","ESPN","marquee","Monday Night Football · Panthers at Buccaneers · NFC South · Raymond James Stadium · NFL Week 12 · ESPN2 Field Pass alt-cast · ABC only in Charlotte (WSOC 9) and Tampa","MNF")
-g("2026-11-30","7:00 PM","NBA","WASW","CHA","HORNETS","","Spectrum Center · WAXN 64 / DAZN")
-g("2026-11-30","7:30 PM","NBA","LAL","HOUR","PEACOCK","marquee","Peacock NBA Monday · Toyota Center")
-g("2026-11-30","1:00 PM","NHL","OTT","NSH","SPOT-NSH","","Bridgestone Arena · Monday matinee (noon CT) · NHL Network simulcast")
-g("2026-11-30","7:00 PM","NHL","CARH","NYR","HHN","","Madison Square Garden · Hurricanes Hockey Network")
-g("2026-11-30","7:00 PM","NCAAB","FAMU","KENN","ESPN+","","VyStar Arena, Kennesaw")
-
-# ======== Tuesday Dec 1 — SEC/ACC Challenge night 1 ========
-g("2026-12-01","5:00 PM","NCAAB","BC","UGA","ESPN2","","SEC/ACC Challenge · Stegeman Coliseum, Athens · early tip")
-g("2026-12-01","7:00 PM","NCAAB","AUB","CLEM","ESPNU","","SEC/ACC Challenge · Littlejohn Coliseum")
-g("2026-12-01","7:00 PM","NCAAB","FSU","TENN","ESPN2","","SEC/ACC Challenge · Food City Center, Knoxville")
-g("2026-12-01","7:00 PM","NCAAB","SCAR","NCST","ACCN","","SEC/ACC Challenge · South Carolina at NC State · Lenovo Center, Raleigh")
-g("2026-12-01","7:00 PM","NCAAB","PITT","MIZ","SECN","","SEC/ACC Challenge")
-g("2026-12-01","7:00 PM","NCAAB","MER","GAST","ESPN+","","GSU Convocation Center, Atlanta · TV per ESPN listing — verify")
-g("2026-12-01","7:30 PM","NCAAB","ARK","UNC","ESPN","marquee","SEC/ACC Challenge · Arkansas at North Carolina · Dean Smith Center")
-g("2026-12-01","7:30 PM","NCAAB","TNTC","MTSU","ESPN+","","Murphy Center, Murfreesboro (6:30 CT)")
-g("2026-12-01","9:00 PM","NCAAB","TEX","LOU","ESPN2","","SEC/ACC Challenge · ranked vs ranked · KFC Yum! Center")
-g("2026-12-01","9:00 PM","NCAAB","SYR","OU","ESPNU","","SEC/ACC Challenge")
-g("2026-12-01","9:00 PM","NCAAB","MISS","VT","ACCN","","SEC/ACC Challenge")
-g("2026-12-01","9:00 PM","NCAAB","WAKE","LSU","SECN","","SEC/ACC Challenge · Wake Forest at LSU · Pete Maravich Assembly Center")
-g("2026-12-01","9:30 PM","NCAAB","DUKE","FLA","ESPN","marquee","SEC/ACC Challenge headliner · Duke at Florida · O'Connell Center, Gainesville · ranked vs ranked","DUKE–FLORIDA")
-g("2026-12-01","7:00 PM","NBA","MEMG","PHI76","DAZN","","Xfinity Mobile Arena · Grizzlies at 76ers")
-g("2026-12-01","7:30 PM","NBA","ATLH","MIAH","HAWKS","","Kaseya Center · Hawks at Heat · WANF 46 / Peachtree Sports Network")
-g("2026-12-01","8:00 PM","NBA","NYK","CHIB","NBC","marquee","NBC Coast 2 Coast Tuesday · United Center · Peacock simulcast")
-g("2026-12-01","11:00 PM","NBA","MINT","POR","NBC","marquee","NBC Coast 2 Coast Tuesday · Moda Center · Peacock simulcast · replaced Jazz–Warriors in this slot")
-g("2026-12-01","7:30 PM","NHL","SJS","NJD","HULU","","ESPN+ / Hulu exclusive (streaming only) · Prudential Center")
-g("2026-12-01","8:00 PM","NHL","COL","BOSB","TNT","marquee","NHL on TNT · Avalanche at Bruins · TD Garden · truTV/HBO Max simulcast")
-
-# ======== Wednesday Dec 2 — SEC/ACC Challenge night 2 ========
-g("2026-12-02","12:00 PM","NCAAB","JKST","MEM","ESPN+","","FedExForum · weekday matinee (11 AM CT)")
-g("2026-12-02","7:00 PM","NCAAB","CCU","QUNC","ESPN+","","Curry Arena, Charlotte")
-g("2026-12-02","7:00 PM","NCAAB","GASO","USCU","ESPN+","","Spartanburg SC · TV per ESPN listing — verify")
-g("2026-12-02","7:15 PM","NCAAB","UK","UVA","ESPN","marquee","SEC/ACC Challenge · Kentucky at Virginia · John Paul Jones Arena")
-g("2026-12-02","7:15 PM","NCAAB","VAN","ND","ACCN","","SEC/ACC Challenge · Vanderbilt at Notre Dame · Purcell Pavilion")
-g("2026-12-02","7:30 PM","NCAAB","SAM","UAB","ESPN+","","Bartow Arena, Birmingham (6:30 CT)")
-g("2026-12-02","8:00 PM","NCAAB","COFC","CLT","ESPN+","","Halton Arena, Charlotte · time/TV per ESPN — verify")
-g("2026-12-02","9:15 PM","NCAAB","ALA","MIAMI","ESPN","marquee","SEC/ACC Challenge · Alabama at Miami · Watsco Center · ranked vs ranked")
-g("2026-12-02","9:15 PM","NCAAB","GT","MSST","SECN","","SEC/ACC Challenge · Georgia Tech at Mississippi State · Humphrey Coliseum")
-g("2026-12-02","9:15 PM","NCAAB","STAN","TAMU","ESPNU","","SEC/ACC Challenge")
-g("2026-12-02","7:00 PM","NBA","MEMG","DETP","DAZN","","Little Caesars Arena · Grizzlies at Pistons")
-g("2026-12-02","7:00 PM","NBA","DENN","PHI76","NBATV","","NBA TV")
-g("2026-12-02","7:30 PM","NBA","CHA","BOS","HORNETS","","TD Garden · Hornets at Celtics · WAXN 64 / DAZN")
-g("2026-12-02","8:00 PM","NBA","INDP","ATLH","HAWKS","","State Farm Arena · Pacers at Hawks · moved up from Dec 3 · WANF 46 / Peachtree Sports Network")
-g("2026-12-02","10:30 PM","NBA","MINT","LAC2","NBATV","","NBA TV · Intuit Dome")
-g("2026-12-02","7:30 PM","NHL","TBL","MTL","TNT","marquee","NHL on TNT national exclusive · Lightning at Canadiens · Bell Centre · truTV/HBO Max simulcast · not on The Spot")
-
-# ======== Thursday Dec 3 ========
-g("2026-12-03","8:15 PM","NFL","KC","LAR","PRIME","marquee","Thursday Night Football · Chiefs at Rams · SoFi Stadium · Prime Video exclusive (streaming only) · NFL Week 13","TNF")
-g("2026-12-03","8:00 PM","NBA","CLEC","CHIB","NBATV","","NBA TV · United Center")
-g("2026-12-03","7:00 PM","NHL","CBJ","CARH","HHN","","Lenovo Center · Hurricanes Hockey Network")
-g("2026-12-03","8:00 PM","NHL","CHIH","NSH","SPOT-NSH","","Bridgestone Arena (7 CT)")
-g("2026-12-03","7:30 PM","NHL","NYI","PHIF","HULU","","ESPN+ / Hulu exclusive (streaming only)")
-g("2026-12-03","10:00 PM","NHL","DALS","SEAK","HULU","","ESPN+ / Hulu exclusive (streaming only)")
-
-# ======== Friday Dec 4 — Conference Championship Friday + NBA Cup quarterfinals ========
-g("2026-12-04","6:00 PM","CFB","JVST","LIB","CBSSN","champ","Conference USA Championship · Jacksonville State at #22 Liberty · Williams Stadium, Lynchburg · Liberty site/ESPN say 6:00 PM, fbschedules says 7:00 — verify kickoff","CUSA TITLE")
-g("2026-12-04","7:00 PM","CFB","LT","GASO","ESPN","champ","Sun Belt Championship · Louisiana Tech at Georgia Southern · Paulson Stadium, Statesboro · first title game for both · rematch of Nov 28 (GaSo won 41-3)","SUN BELT TITLE")
-g("2026-12-04","8:00 PM","CFB","TTU","UTAH","ABC","champ","Big 12 Championship · #8 Texas Tech vs #2 Utah · AT&T Stadium, Arlington · Utah 12-0 · winner takes CFP auto-bid","BIG 12 TITLE", neutral=True)
-g("2026-12-04","8:00 PM","CFB","SDSU","BSU","CBS","champ","Pac-12 Championship · San Diego State at #23 Boise State · Albertsons Stadium · Paramount+ simulcast","PAC-12 TITLE")
-g("2026-12-04","9:00 PM","CFB","NDSU","UNM","FOX","champ","Mountain West Championship · North Dakota State at New Mexico · University Stadium, Albuquerque (7 MT)","MW TITLE")
-g("2026-12-04","7:00 PM","NBA","PHI76","ATLH","PRIME","champ","Emirates NBA Cup quarterfinal · 76ers at Hawks · State Farm Arena · knockout round · Prime Video exclusive (streaming only)","NBA CUP QF")
-g("2026-12-04","9:30 PM","NBA","SAS","DALM","PRIME","champ","Emirates NBA Cup quarterfinal · Spurs at Mavericks · American Airlines Center · Prime Video exclusive (streaming only)","NBA CUP QF")
-g("2026-12-04","8:00 PM","NHL","CHIH","STL","NHLN","","NHL Network · Enterprise Center")
-g("2026-12-04","7:00 PM","NCAAB","HARV","DUKE","ESPN2","","Cameron Indoor Stadium")
-g("2026-12-04","7:00 PM","NCAAB","CONN","ILL","FOX","","UConn vs Illinois · United Center, Chicago · ranked vs ranked", neutral=True)
-g("2026-12-04","7:00 PM","NCAAB","KSU","SHU","TNT","","Big 12 vs Big East · truTV · Prudential Center")
-
-# ======== Saturday Dec 5 — Championship Saturday ========
-g("2026-12-05","12:00 PM","CFB","WAKE","MIAMI","ABC","champ","ACC Championship · #7 Wake Forest vs #4 Miami · Bank of America Stadium, Charlotte · first noon kickoff for the game · Wake Forest's highest-ever ranking · CFP auto-bid","ACC TITLE", neutral=True)
-g("2026-12-05","12:00 PM","CFB","TOL","BUFF","ESPN","champ","MAC Championship · Toledo vs Buffalo · Ford Field, Detroit","MAC TITLE", neutral=True)
-g("2026-12-05","2:00 PM","CFB","AAMU","PVAM","ESPN2","champ","SWAC Championship (FCS) · Alabama A&M at Prairie View A&M · Panther Stadium","SWAC TITLE")
-g("2026-12-05","4:00 PM","CFB","TEX","UGA","ABC","champ","SEC Championship · #5 Texas vs #1 Georgia · Mercedes-Benz Stadium, Atlanta · the final SEC Championship Game · rematch of 2024 (UGA 22-19 OT) · CFP auto-bid","SEC TITLE", neutral=True)
-g("2026-12-05","8:00 PM","CFB","UNT","UTSA","ABC","champ","American Conference Championship · North Texas at UTSA · Alamodome, San Antonio (7 CT) · I-35 rivalry","AMERICAN TITLE")
-g("2026-12-05","8:00 PM","CFB","UCLA","IU","FOX","champ","Big Ten Championship · #15 UCLA vs #10 Indiana · Lucas Oil Stadium, Indianapolis · Indiana is the reigning national champ · CFP auto-bid","BIG TEN TITLE", neutral=True)
-g("2026-12-05","10:00 PM","CFB","NAU","SDAK","ESPN","champ","FCS Playoffs second round · #10 Northern Arizona at #7 South Dakota · DakotaDome","FCS PLAYOFFS")
-g("2026-12-05","7:30 PM","NBA","BOS","DETP","PRIME","champ","Emirates NBA Cup quarterfinal · Celtics at Pistons · Little Caesars Arena · Prime Video exclusive (streaming only)","NBA CUP QF")
-g("2026-12-05","10:00 PM","NBA","MEMG","POR","PRIME","champ","Emirates NBA Cup quarterfinal · Grizzlies at Trail Blazers · Moda Center · knockout round · Prime Video exclusive (streaming only)","NBA CUP QF")
-g("2026-12-05","2:00 PM","NHL","CBJ","NSH","SPOT-NSH","","Bridgestone Arena · Saturday matinee (1 PM CT)")
-g("2026-12-05","7:00 PM","NHL","TORM","CARH","HHN","","Lenovo Center · Maple Leafs at Hurricanes · WRAL 5 OTA simulcast in Raleigh · Hurricanes Hockey Network")
-g("2026-12-05","7:00 PM","NHL","TBL","OTT","SPOT-TB","","Canadian Tire Centre, Ottawa")
-g("2026-12-05","7:00 PM","NHL","WPG","VGK","NHLN","","NHL Network · T-Mobile Arena")
-g("2026-12-05","12:00 PM","NCAAB","MEM","BAY","ESPN2","","Foster Pavilion, Waco (11 AM CT)")
-g("2026-12-05","12:00 PM","NCAAB","ARIZ","SJU","FOX","","Arizona vs St. John's · Madison Square Garden · ranked vs ranked", neutral=True)
-g("2026-12-05","12:00 PM","NCAAB","LOU","MICH","PEACOCK","","Louisville vs Michigan · Little Caesars Arena, Detroit · Peacock", neutral=True)
-g("2026-12-05","1:00 PM","NCAAB","APP","UK","SECN+","","Rupp Arena · SEC Network+ stream only")
-g("2026-12-05","1:00 PM","NCAAB","JCSU","GASO","ESPN+","","Hill Convocation Center, Statesboro · non-D1 opponent")
-g("2026-12-05","2:00 PM","NCAAB","GAST","ULM","ESPN+","","Fant-Ewing Coliseum, Monroe LA (1 PM CT)")
-g("2026-12-05","3:00 PM","NCAAB","WIN","CCU","ESPN+","","HTC Center, Conway")
-g("2026-12-05","5:15 PM","NCAAB","UAB","TROY","ESPN+","","Trojan Arena, Troy AL (4:15 CT) · TV listed TBD by UAB — likely ESPN+, verify")
-g("2026-12-05","5:30 PM","NCAAB","KENN","APSU","ESPN+","","F&M Bank Arena, Clarksville TN")
-g("2026-12-05","5:30 PM","NCAAB","TXST","HOUC","ESPN2","","Fertitta Center · Houston ranked #1 (Nov 23 poll)")
-g("2026-12-05","8:00 PM","NCAAB","MTSU","BELM","ESPN+","","Curb Event Center, Nashville (7 CT)")
-g("2026-12-05","8:00 PM","NCAAB","PUR","ISU","ESPN","","Hilton Coliseum, Ames")
-g("2026-12-05","8:00 PM","NCAAB","XAV","CINC","ESPN2","","Crosstown Shootout · Fifth Third Arena")
-g("2026-12-05","11:30 PM","NCAAB","GONZ","UCLA","FOX","","Gonzaga vs UCLA · Honda Center, Anaheim · ranked vs ranked · late tip", neutral=True)
-
-# ======== Sunday Dec 6 — NFL Week 13 ========
-g("2026-12-06","1:00 PM","NFL","CIN","CLE","CBS","","Battle of Ohio · Bengals at Browns · Huntington Bank Field · widest CBS early game · Paramount+ simulcast"); G[-1]["pop"]=1
-g("2026-12-06","1:00 PM","NFL","DET","ATL","CBS","","Lions at Falcons · Mercedes-Benz Stadium · Atlanta market on WANF 46 · Paramount+ simulcast")
-g("2026-12-06","1:00 PM","NFL","LAC","TB","CBS","","Chargers at Buccaneers · Raymond James Stadium · Paramount+ simulcast")
-g("2026-12-06","1:00 PM","NFL","WAS","TEN","CBS","","Commanders at Titans · Nissan Stadium, Nashville (noon CT) · Paramount+ simulcast")
-g("2026-12-06","1:00 PM","NFL","JAX","CHI","FOX","","Jaguars at Bears · Soldier Field · Atlanta market's FOX early game per coverage maps"); G[-1]["pop"]=1
-g("2026-12-06","1:00 PM","NFL","GB","NO","FOX","","Packers at Saints · Caesars Superdome")
-g("2026-12-06","1:00 PM","NFL","SF","NYG","FOX","","49ers at Giants · MetLife Stadium · widest FOX early game"); G[-1]["pop"]=2
-g("2026-12-06","4:05 PM","NFL","MIA","DEN","FOX","","Dolphins at Broncos · Empower Field · FOX late regional")
-g("2026-12-06","4:05 PM","NFL","PHI","ARI","FOX","","Eagles at Cardinals · State Farm Stadium · FOX late regional"); G[-1]["pop"]=1
-g("2026-12-06","4:25 PM","NFL","BUF","NE","CBS","","AFC East · Bills at Patriots · Gillette Stadium · CBS national doubleheader game (~77% of the country) · Paramount+ simulcast"); G[-1]["pop"]=2
-g("2026-12-06","4:25 PM","NFL","CAR","MIN","CBS","","Panthers at Vikings · U.S. Bank Stadium · Carolina markets on CBS · Atlanta also expected to get this on WANF 46 — verify · Paramount+ simulcast")
-g("2026-12-06","8:20 PM","NFL","HOU","PIT","NBC","marquee","Sunday Night Football · Texans at Steelers · Acrisure Stadium · Peacock simulcast","SNF")
-g("2026-12-06","5:00 PM","NHL","NSH","STL","SPOT-NSH","","Enterprise Center (4 PM CT)")
-g("2026-12-06","3:00 PM","NHL","SJS","PITP","NHLN","","NHL Network · PPG Paints Arena")
-g("2026-12-06","8:00 PM","NHL","BUFS","SEAK","NHLN","","NHL Network · Climate Pledge Arena")
-g("2026-12-06","12:00 PM","NCAAB","UTM","SCAR","SECN+","","Colonial Life Arena · SEC Network+ stream only")
-g("2026-12-06","1:00 PM","NCAAB","WAKE","UMASS","ESPNU","","Basketball Hall of Fame Classic · MassMutual Center, Springfield MA", neutral=True)
-g("2026-12-06","1:00 PM","NCAAB","LEM","CLEM","ACCNX","","Littlejohn Coliseum · ACC Network Extra stream")
-g("2026-12-06","2:00 PM","NCAAB","UNA","CLT","ESPN+","","Halton Arena, Charlotte · time per ESPN — verify")
-g("2026-12-06","3:00 PM","NCAAB","BUT","UNC","ESPN2","","Butler at North Carolina · Dean Smith Center")
-g("2026-12-06","4:00 PM","NCAAB","GT","MURR","ESPNU","","Bad Boy Mowers Series · Georgia Tech vs Murray State · Bridgestone Arena, Nashville", neutral=True)
-g("2026-12-06","4:00 PM","NCAAB","EKU","AUB","SECN+","","Neville Arena (3 PM CT) · SEC Network+ stream only")
-g("2026-12-06","5:00 PM","NCAAB","KU","MIZ","ESPN","","Border Showdown · Kansas vs Missouri · T-Mobile Center, Kansas City", neutral=True)
-g("2026-12-06","7:00 PM","NCAAB","NCST","TENN","ESPN","marquee","Bad Boy Mowers Series · NC State vs Tennessee · Bridgestone Arena, Nashville","STATE–VOLS", neutral=True)
-g("2026-12-06","8:00 PM","NCAAB","VAN","CAL","ACCN","","Vanderbilt at California · Haas Pavilion, Berkeley (5 PT)")
-
 # ======== Monday Dec 7 ========
-g("2026-12-07","8:15 PM","NFL","DAL","SEA","ESPN","marquee","Monday Night Football · Cowboys at Seahawks · Lumen Field · NFL Week 13 · ABC simulcast (WSB 2 in Atlanta)","MNF")
-g("2026-12-07","7:30 PM","NBA","CHA","TOR","HORNETS","","Scotiabank Arena · Hornets at Raptors · added game after NBA Cup group play · WAXN 64 per Hornets, verify")
-g("2026-12-07","TBD","NBA","TBD","TBD","PEACOCK","","Peacock NBA Monday · matchup and time not yet announced by NBC (candidates: Heat at Pacers 7:00, Nets at Bulls 8:00, Warriors at Pelicans 8:00) — verify")
-g("2026-12-07","1:00 PM","NHL","COL","NYI","NHLN","","NHL Network · UBS Arena · Monday matinee (European prime time game)")
-g("2026-12-07","7:00 PM","NHL","CBJ","TBL","SPOT-TB","","Benchmark International Arena, Tampa · local carrier not yet posted — verify")
+g("2026-12-07","8:15 PM","NFL","DAL","SEA","ESPN","marquee","Monday Night Football · Cowboys at Seahawks · Lumen Field · NFL Week 13 · ABC simulcast (WSB 2 in Atlanta, WSOC 9 in Charlotte) · Seattle is the defending Super Bowl champ · both in the NFC wild-card hunt","MNF")
+g("2026-12-07","7:00 PM","NBA","MIAH","INDP","PEACOCK","marquee","Peacock NBA Monday · Heat at Pacers · Gainbridge Fieldhouse · NBCSN simulcast")
+g("2026-12-07","7:30 PM","NBA","CHA","TOR","HORNETS","","Scotiabank Arena · Hornets at Raptors · WAXN 64 / DAZN")
+g("2026-12-07","1:00 PM","NHL","COL","NYI","NHLN","","NHL Network · UBS Arena · Monday matinee (European prime-time game)")
+g("2026-12-07","7:00 PM","NHL","NJD","NYR","NHLN","","NHL Network simulcast · Madison Square Garden")
+g("2026-12-07","7:00 PM","NHL","CBJ","TBL","SPOT-TB","","Benchmark International Arena, Tampa · The Spot Tampa Bay 66")
+g("2026-12-07","7:00 PM","NCAAB","IU","IOWA","FS1","","#19 Indiana at Iowa · Carver-Hawkeye Arena")
+g("2026-12-07","7:00 PM","NCAAB","AAMU","MSST","SECN","","Alabama A&M (Huntsville) at Mississippi State · Humphrey Coliseum (6 CT)")
+
+# ======== Tuesday Dec 8 — NBA Cup semifinals + Jimmy V Classic ========
+g("2026-12-08","7:00 PM","NBA","BOS","ATLH","PRIME","champ","Emirates NBA Cup SEMIFINAL · Celtics at Hawks · State Farm Arena · Hawks beat the 76ers 107-98 in the quarterfinal · winner plays Friday's Cup Final in Indianapolis · Prime Video exclusive (streaming only, no local TV)","NBA CUP SEMI")
+g("2026-12-08","9:30 PM","NBA","SAS","MEMG","PRIME","champ","Emirates NBA Cup SEMIFINAL · Spurs at Grizzlies · FedExForum (8:30 CT) · Grizzlies won 102-88 at Portland in the quarterfinal · Prime Video exclusive (streaming only, no local TV)","NBA CUP SEMI")
+g("2026-12-08","6:30 PM","NCAAB","HOUC","ALA","ESPN","","Jimmy V Classic · #1 Houston vs #24 Alabama · Madison Square Garden · ranked vs ranked","JIMMY V", neutral=True)
+g("2026-12-08","9:00 PM","NCAAB","UGA","DUKE","ESPN","marquee","Jimmy V Classic · Georgia vs #13 Duke · Madison Square Garden · Duke just beat Florida on the road","JIMMY V", neutral=True)
+g("2026-12-08","7:00 PM","NCAAB","HAMP","WAKE","ACCNX","","LJVM Coliseum · ACC Network Extra stream")
+g("2026-12-08","7:00 PM","NCAAB","BELM","UAB","ESPNU","","Bartow Arena, Birmingham (6 CT)")
+g("2026-12-08","7:00 PM","NCAAB","ILL","MINN","NBCSN","","#4 Illinois at Minnesota · Williams Arena · NBCSN / Peacock")
+g("2026-12-08","7:30 PM","NCAAB","BRY","UK","ESPN2","","Rupp Arena · Kentucky coming off the upset of #2 Virginia")
+g("2026-12-08","7:00 PM","NHL","NYR","CARH","HHN","","Lenovo Center · Rangers at Hurricanes · Hurricanes Hockey Network")
+g("2026-12-08","7:30 PM","NHL","CHIH","PITP","TNT","marquee","NHL on TNT · Blackhawks at Penguins · PPG Paints Arena · HBO Max simulcast · NHL.com's weekly guide lists Oilers at Wild 8:00 as the TNT game instead — verify day-of")
+g("2026-12-08","8:00 PM","NHL","NSH","CGY","SPOT-NSH","","Scotiabank Saddledome · Predators at Flames (7 CT) · The Spot Nashville 28")
+g("2026-12-08","8:00 PM","NHL","COL","STL","HULU","","ESPN+ / Hulu exclusive (streaming only) · Enterprise Center")
+
+# ======== Wednesday Dec 9 — no NBA games tonight ========
+g("2026-12-09","6:00 PM","NCAAB","WVU","PITT","ESPN2","","West Virginia at #25 Pittsburgh · Backyard Brawl · Petersen Events Center")
+g("2026-12-09","6:00 PM","NCAAB","GASO","WOF","ESPN+","","Jerry Richardson Indoor Stadium, Spartanburg")
+g("2026-12-09","7:00 PM","NCAAB","CIT","GT","ACCN","","The Citadel at Georgia Tech · McCamish Pavilion · ACC Network")
+g("2026-12-09","7:00 PM","NCAAB","CCU","ECU","ESPNU","","Coastal Carolina at East Carolina · Minges Coliseum, Greenville NC")
+g("2026-12-09","7:00 PM","NCAAB","KENN","GAST","ESPN+","","Kennesaw State at Georgia State · GSU Convocation Center, Atlanta · I-75 matchup")
+g("2026-12-09","8:30 PM","NCAAB","MSU","MD","BTN","","#8 Michigan State at Maryland · Xfinity Center")
+g("2026-12-09","10:00 PM","NCAAB","USU","BYU","FS1","","Utah State at #21 BYU · Marriott Center")
+g("2026-12-09","7:00 PM","NHL","DETR","NJD","TNT","marquee","NHL on TNT Wednesday doubleheader · Red Wings at Devils · Prudential Center · truTV/HBO Max simulcast")
+g("2026-12-09","9:30 PM","NHL","SJS","LAK","TNT","marquee","NHL on TNT Wednesday doubleheader · Sharks at Kings · Crypto.com Arena · truTV/HBO Max simulcast")
+
+# ======== Thursday Dec 10 ========
+g("2026-12-10","8:15 PM","NFL","MIN","NE","PRIME","marquee","Thursday Night Football · Vikings at Patriots · Gillette Stadium · Prime Video exclusive (streaming only) · NFL Week 14 · both teams in the playoff race","TNF")
+g("2026-12-10","7:00 PM","NBA","NYK","CHA","HORNETS","","Spectrum Center · Knicks at Hornets · WAXN 64 / DAZN")
+g("2026-12-10","7:00 PM","NHL","PITP","FLAP","ESPN","marquee","NHL on ESPN · Penguins at Panthers · Amerant Bank Arena")
+g("2026-12-10","7:00 PM","NHL","BOSB","TBL","SPOT-TB","","Benchmark International Arena, Tampa · Bruins at Lightning · The Spot Tampa Bay 66")
+g("2026-12-10","9:00 PM","NHL","NSH","VAN2","SPOT-NSH","","Rogers Arena · Predators at Canucks (8 CT) · The Spot Nashville 28")
+g("2026-12-10","9:30 PM","NHL","WSH","SEAK","ESPN","marquee","NHL on ESPN · Capitals at Kraken · Climate Pledge Arena")
+g("2026-12-10","7:00 PM","NCAAB","ISU","IOWA","FS1","","Cy-Hawk rivalry · Iowa State at Iowa · Carver-Hawkeye Arena")
+
+# ======== Friday Dec 11 — NBA Cup Final + FCS quarterfinal ========
+g("2026-12-11","8:00 PM","NBA","TBD","TBD","PRIME","champ","Emirates NBA Cup CHAMPIONSHIP · Hinkle Fieldhouse, Indianapolis · Tuesday's semifinal winners (Hawks if they beat Boston, Grizzlies if they beat San Antonio) · Prime Video exclusive (streaming only) · does not count in the standings","NBA CUP FINAL", neutral=True)
+g("2026-12-11","9:00 PM","CFB","MER","MTST","ESPN","champ","FCS Playoffs quarterfinal · #8 Mercer at #1 Montana State · Bobcat Stadium, Bozeman (7 MT) · Mercer (Macon, GA) is the last Southeast team standing · beat North Dakota 55-14 last week","FCS PLAYOFFS")
+g("2026-12-11","7:00 PM","NCAAB","UNCG","NCST","ACCN","","UNC Greensboro at NC State · Lenovo Center · ACC Network")
+g("2026-12-11","8:00 PM","NCAAB","TENN","PUR","FOX","","#11 Tennessee at Purdue · Mackey Arena · Vols on FOX")
+g("2026-12-11","8:00 PM","NCAAB","GCU","MEM","ESPN+","","Grand Canyon at Memphis · FedExForum (7 CT)")
+g("2026-12-11","7:00 PM","NHL","NYI","CARH","HHN","","Lenovo Center · Islanders at Hurricanes · Hurricanes Hockey Network")
+g("2026-12-11","7:00 PM","NHL","NYR","DETR","NHLN","","NHL Network simulcast · Little Caesars Arena")
+
+# ======== Saturday Dec 12 — Army–Navy, Celebration Bowl in Atlanta, FCS quarterfinals, Heisman (7 PM ABC) ========
+g("2026-12-12","12:00 PM","CFB","PVAM","SCST","ABC","champ","Cricket Celebration Bowl · Prairie View A&M vs South Carolina State · Mercedes-Benz Stadium, Atlanta · HBCU national championship (SWAC champ vs MEAC champ) · first bowl of the season · PVAMU beat Alabama A&M 59-57 in 3OT for the SWAC title","CELEBRATION BOWL", neutral=True)
+g("2026-12-12","12:00 PM","CFB","YSU","SDST","ESPN","champ","FCS Playoffs quarterfinal · #6 Youngstown State at #3 South Dakota State · Dana J. Dykhouse Stadium, Brookings","FCS PLAYOFFS")
+g("2026-12-12","3:00 PM","CFB","ARMY","NAVY","CBS","marquee","127th Army–Navy Game · America's Game · MetLife Stadium, East Rutherford NJ (Army is the designated home team) · the only FBS game of the day · CBS pregame 2:30 · the service-academy rivalry · Heisman ceremony follows at 7 PM on ABC","ARMY–NAVY", neutral=True); G[-1]["pop"]=6
+g("2026-12-12","3:00 PM","CFB","APSU","SFA","ESPN+","champ","FCS Playoffs quarterfinal · Austin Peay (Clarksville, TN) at #5 Stephen F. Austin · Homer Bryce Stadium, Nacogdoches (2 CT) · Austin Peay upset #4 Lamar last week · ESPN+ stream only","FCS PLAYOFFS")
+g("2026-12-12","7:45 PM","CFB","SDAK","TARL","ESPN","champ","FCS Playoffs quarterfinal · #7 South Dakota at #2 Tarleton State · Memorial Stadium, Stephenville TX (6:45 CT) · winner to the Dec 19 semifinals","FCS PLAYOFFS")
+g("2026-12-12","5:00 PM","NBA","MILB","MEMG","NBATV","marquee","NBA TV · Bucks at Grizzlies · FedExForum (4 CT) · WATN ABC24 / DAZN in Memphis")
+g("2026-12-12","7:00 PM","NBA","CHA","WASW","HORNETS","","Capital One Arena · Hornets at Wizards · WSOC 9 / WAXN 64 station not yet posted — verify")
+g("2026-12-12","8:30 PM","NBA","NYK","MIAH","ABC","marquee","NBA Saturday Primetime on ABC · Knicks at Heat · Kaseya Center")
+g("2026-12-12","10:00 PM","NBA","ATLH","POR","HAWKS","","Moda Center · Hawks at Trail Blazers · WANF 46 / Peachtree Sports Network · second night of a back-to-back if the Hawks reach the Cup Final")
+g("2026-12-12","12:00 PM","NCAAB","GT","FLA","ESPNU","","Hall of Fame Series Orlando · Georgia Tech vs #3 Florida · Kia Center · Florida listed time/TV as TBA, listings show noon ESPNU — verify","", neutral=True)
+g("2026-12-12","12:00 PM","NCAAB","UNC","GTWN","NBCSN","","North Carolina at Georgetown · Capital One Arena · NBCSN / Peacock")
+g("2026-12-12","12:00 PM","NCAAB","WIS","VILL","FOX","","Philly Hoops Showdown · Wisconsin vs Villanova · Xfinity Mobile Arena", neutral=True)
+g("2026-12-12","2:00 PM","NCAAB","UWG","VAN","SECN","","West Georgia at #12 Vanderbilt · Memorial Gym (1 CT)")
+g("2026-12-12","3:00 PM","NCAAB","TXSO","GAST","ESPN+","","GSU Convocation Center, Atlanta · time per TV listings — verify")
+g("2026-12-12","3:30 PM","NCAAB","SJU","ALA","ESPN","","C.M. Newton Classic · #15 St. John's vs #24 Alabama · Legacy Arena, Birmingham (2:30 CT) · ranked vs ranked","", neutral=True)
+g("2026-12-12","4:00 PM","NCAAB","LOU","UK","ABC","","#7 Louisville at Kentucky · Battle of the Bluegrass · Rupp Arena · on ABC")
+g("2026-12-12","4:00 PM","NCAAB","YSU","SCAR","SECN+","","Colonial Life Arena · SEC Network+ stream only")
+g("2026-12-12","4:30 PM","NCAAB","CLEM","TCU","ESPN2","","Clemson at TCU · Schollmaier Arena, Fort Worth")
+g("2026-12-12","5:00 PM","NCAAB","UNCW","GASO","ESPN+","","Hill Convocation Center, Statesboro")
+g("2026-12-12","5:00 PM","NCAAB","UAB","WKU","ESPN+","","E.A. Diddle Arena, Bowling Green · UAB lists 4 PM CT with TV TBD; ESPN lists 7 PM ET on ESPN+ — verify tip time")
+g("2026-12-12","5:30 PM","NCAAB","MIAMI","TEX","ESPN","","Houston Hoopfest · #20 Miami vs #5 Texas · Toyota Center · ranked vs ranked","", neutral=True)
+g("2026-12-12","6:30 PM","NCAAB","MSST","MARQ","FS1","","Mississippi State at Marquette · Fiserv Forum")
+g("2026-12-12","8:00 PM","NCAAB","KU","CONN","FOX","","#10 Kansas at #16 UConn · Gampel Pavilion · ranked vs ranked")
+g("2026-12-12","10:00 PM","NCAAB","GONZ","CREI","FOX","","Gonzaga at Creighton · CHI Health Center Omaha")
+g("2026-12-12","1:00 PM","NHL","NJD","BOSB","NHLN","","NHL Network simulcast · TD Garden · Saturday matinee")
+g("2026-12-12","3:30 PM","NHL","PITP","TBL","SPOT-TB","","Benchmark International Arena, Tampa · Penguins at Lightning · afternoon game · The Spot Tampa Bay 66")
+g("2026-12-12","7:00 PM","NHL","EDM","OTT","NHLN","","NHL Network simulcast · Canadian Tire Centre")
+g("2026-12-12","10:00 PM","NHL","NSH","SEAK","SPOT-NSH","","Climate Pledge Arena · Predators at Kraken (9 CT) · The Spot Nashville 28")
+
+# ======== Sunday Dec 13 — NFL Week 14 (FOX has the doubleheader; CBS is single-header, no CBS late game in most markets) ========
+g("2026-12-13","1:00 PM","NFL","NO","CAR","CBS","","NFC South rivalry · Saints at Panthers · Bank of America Stadium · Panthers lead the NFC South · Carolina markets on CBS (WBTV 3 Charlotte, WLTX 19 Columbia, WNCN 17 Raleigh) · Paramount+ simulcast"); G[-1]["pop"]=1
+g("2026-12-13","1:00 PM","NFL","ATL","CLE","CBS","","Falcons at Browns · Huntington Bank Field · Atlanta market on WANF 46 · Paramount+ simulcast")
+g("2026-12-13","1:00 PM","NFL","CHI","MIA","CBS","","Bears at Dolphins · Hard Rock Stadium · Bears are the NFC 2 seed · Paramount+ simulcast")
+g("2026-12-13","1:00 PM","NFL","DEN","NYJ","CBS","","Broncos at Jets · MetLife Stadium · Paramount+ simulcast")
+g("2026-12-13","1:00 PM","NFL","HOU","WAS","CBS","","Texans at Commanders · Northwest Stadium · Paramount+ simulcast")
+g("2026-12-13","1:00 PM","NFL","KC","CIN","FOX","","Chiefs at Bengals · Paycor Stadium · AFC West and AFC North leaders · expected to be FOX's widest early game (Atlanta and Carolina FOX pick — coverage maps post Wed/Thu, verify)"); G[-1]["pop"]=2
+g("2026-12-13","1:00 PM","NFL","TEN","DET","FOX","","Titans at Lions · Ford Field · Nashville market on WZTV 17")
+g("2026-12-13","1:00 PM","NFL","TB","BAL","FOX","","Buccaneers at Ravens · M&T Bank Stadium")
+g("2026-12-13","1:00 PM","NFL","IND","PHI","FOX","","Colts at Eagles · Lincoln Financial Field")
+g("2026-12-13","4:05 PM","NFL","LAC","LV","CBS","","Chargers at Raiders · Allegiant Stadium · CBS single late game, shown mostly in western markets — likely not on CBS in Atlanta or the Carolinas · Paramount+ simulcast")
+g("2026-12-13","4:25 PM","NFL","NYG","SEA","FOX","","Giants at Seahawks · Lumen Field · FOX regional late game · Giants lead the NFC East"); G[-1]["pop"]=1
+g("2026-12-13","4:25 PM","NFL","LAR","SF","FOX","","NFC West rivalry · Rams at 49ers · Levi's Stadium · 49ers are the NFC 1 seed · expected FOX national late game (most of the country) — verify on coverage maps"); G[-1]["pop"]=2
+g("2026-12-13","8:20 PM","NFL","BUF","GB","NBC","marquee","Sunday Night Football · Bills at Packers · Lambeau Field · Bills are the AFC 1 seed · Peacock simulcast","SNF")
+g("2026-12-13","1:00 PM","NHL","BOSB","CARH","HHN","","Lenovo Center · Bruins at Hurricanes · Sunday matinee · Hurricanes Hockey Network · NHL Network simulcast outside the Carolinas")
+g("2026-12-13","8:00 PM","NHL","TBL","STL","SPOT-TB","","Enterprise Center · Lightning at Blues · The Spot Tampa Bay 66")
+g("2026-12-13","12:00 PM","NCAAB","WCU","UVA","CW","","Western Carolina at #2 Virginia · John Paul Jones Arena · The CW")
+g("2026-12-13","2:00 PM","NCAAB","AAMU","UGA","SECN+","","Stegeman Coliseum, Athens · SEC Network+ stream only")
+g("2026-12-13","2:00 PM","NCAAB","USC","TTU","ESPN2","","#22 USC vs #9 Texas Tech · Dickies Arena, Fort Worth · ranked vs ranked","", neutral=True)
+g("2026-12-13","3:00 PM","NCAAB","JCSU","CLT","ESPN+","","Halton Arena, Charlotte · non-D1 opponent")
+g("2026-12-13","3:00 PM","NCAAB","CARU","CCU","ESPN+","","HTC Center, Conway · non-D1 opponent")
+g("2026-12-13","3:30 PM","NCAAB","LSU","HOUC","ESPN","","Houston Hoopfest · #17 LSU vs #1 Houston · Toyota Center · ranked vs ranked","", neutral=True)
+g("2026-12-13","4:00 PM","NCAAB","ALST","AUB","SECN+","","Neville Arena (3 CT) · SEC Network+ stream only")
+
+# ======== Monday Dec 14 ========
+g("2026-12-14","8:15 PM","NFL","PIT","JAX","ESPN","marquee","Monday Night Football · Steelers at Jaguars · EverBank Stadium · NFL Week 14 · ESPN only (no ABC simulcast this week) · both teams lead or share the lead in their divisions","MNF")
+g("2026-12-14","7:00 PM","NBA","TOR","CHA","HORNETS","","Spectrum Center · Raptors at Hornets · start of a five-game homestand · WSOC 9 / WAXN 64 station not yet posted — verify")
+g("2026-12-14","7:00 PM","NBA","PHI76","ORL","PEACOCK","marquee","Peacock NBA Monday · 76ers at Magic · Kia Center · NBCSN simulcast")
+g("2026-12-14","8:00 PM","NBA","GSW","MEMG","DAZN","","FedExForum (7 CT) · Warriors at Grizzlies · DAZN (Grizzlies local) · DirecTV for Business ch. 649 in bars")
+g("2026-12-14","9:00 PM","NBA","ATLH","PHX","HAWKS","","Mortgage Matchup Center · Hawks at Suns · WANF 46 / Peachtree Sports Network")
+g("2026-12-14","2:00 PM","NHL","BUFS","OTT","NHLN","","NHL Network simulcast · Canadian Tire Centre · Monday matinee (European prime-time game) · NHL.com's Dec 14 weekly guide not yet posted — verify")
 
 for i,x in enumerate(G): x["id"] = i
 
@@ -560,6 +560,7 @@ NETS = {
  "PEACOCK":{"label":"Peacock (app)","ch":"stream","inGuide":False},
  "SPOT-TB":{"label":"The Spot Tampa Bay 66 (OTA) · out of market: ESPN+ (app)","ch":"66","inGuide":False},
  "NETFLIX":{"label":"Netflix (app)","ch":"stream","inGuide":False},
+ "NBCSN": {"label":"NBC Sports Network (cable) · Peacock (app)","ch":"NBCSN","inGuide":False},
  "FLO":  {"label":"FloHoops (app)","ch":"stream","inGuide":False},
  "MW+":  {"label":"Mountain West Network (stream)","ch":"stream","inGuide":False},
 }
